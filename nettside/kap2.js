@@ -134,7 +134,7 @@ const KAP = {
   tabeller: {
     verktoy: [{ navn: 'Måleverktøy', topp: ['Verktøy', 'Usikkerhet vi regner med'], rader: [['Stållinjal', '± 1 mm'], ['Skyvelære', '± 0,1 mm'], ['Mikrometer', '± 0,01 mm']] }],
     toleranse: [
-      { navn: 'Generelle toleranser i mm (ISO 2768)', topp: ['Basismål', 'Fin', 'Middels', 'Grov'], rader: [['over 6 til 30', '± 0,1', '± 0,2', '± 0,5'], ['over 30 til 120', '± 0,15', '± 0,3', '± 0,8'], ['over 120 til 315', '± 0,2', '± 0,5', '± 1,2']] },
+      { navn: 'Generelle toleranser i mm (ISO 2768)', topp: ['Basismål', 'Fin', 'Middels', 'Grov'], rader: [['over 6 til 30', '± 0,1', '± 0,2', '± 0,5'], ['over 30 til 120', '± 0,15', '± 0,3', '± 0,8'], ['over 120 til 400', '± 0,2', '± 0,5', '± 1,2']] },
       { navn: 'Hull og aksel, avvik i µm (ISO 286)', topp: ['Basismål', 'H7 hull', 'h6 aksel'], rader: [['over 10 til 18', '+18 / 0', '0 / −11'], ['over 18 til 30', '+21 / 0', '0 / −13'], ['over 30 til 50', '+25 / 0', '0 / −16']] }]
   },
   oppdrag: { navn: 'Verkstedoppdrag: Er delene gode nok?',
