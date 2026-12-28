@@ -133,7 +133,7 @@ function maaling(O) {
 function rute() {
   const h = location.hash.slice(1);
   KAP = KAPITLER.find(k => [`kap-${k.nr}`, `oppdrag-${k.nr}`, ...k.deler.map(d => d.id)].includes(h));
-  const d = KAP?.deler.find(x => x.id === h), punkter = KAP ? [[`kap-${KAP.nr}`, `Kapittel ${KAP.nr}`], ...KAP.deler.map(x => [x.id, `${x.nr} ${x.kort}`]), [`oppdrag-${KAP.nr}`, 'Oppdrag']] : KAPITLER.map(k => [`kap-${k.nr}`, `Kapittel ${k.nr}`]);
+  const d = KAP?.deler.find(x => x.id === h), punkter = KAP ? [[`kap-${KAP.nr}`, `Kapittel ${KAP.nr}`], ...KAP.deler.map(x => [x.id, `${x.nr} ${x.kort}`]), [`oppdrag-${KAP.nr}`, 'Oppdrag']] : KAPITLER.map(k => [`kap-${k.nr}`, `Kap. ${k.nr}`]);
   $('#meny').innerHTML = punkter.map(([i, t]) => `<a href="#${i}"${i === h ? ' aria-current="page"' : ''}>${t}</a>`).join('');
   d ? delside(d) : !KAP ? hjem() : h.startsWith('oppdrag') ? oppdrag() : kapside();
   scrollTo(0, 0);
