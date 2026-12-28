@@ -1,0 +1,82 @@
+// Nettsiden: menyen, regelsidene, oppgavene med sjekk av svar, og verkstedoppdraget.
+{
+const LAGER = '1py-tp-kap2', bok = 'abcdefgh', $ = s => document.querySelector(s);
+let L = {}; try { L = JSON.parse(localStorage.getItem(LAGER)) || {}; } catch { }
+const lagre = () => { try { localStorage.setItem(LAGER, JSON.stringify(L)); } catch { } };
+const tall = s => { const t = String(s).replace(/[\s\u00a0]/g, '').replace('−', '-').replace(',', '.'); return /^-?\d*\.?\d+$|^-?\d+\.$/.test(t) ? Number(t) : NaN; };
+const trygg = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt()};`);
+const alle = d => d.oppg.flatMap(o => o.sp.map((p, i) => ({ p, id: `o${o.nr}${bok[i]}` }))).filter(x => !x.p.aapen);
+const klart = d => alle(d).filter(x => L[x.id]?.ok).length;
+
+function vurder(p, s) {
+  if (p.v) return s === p.a ? [1, 'Riktig.'] : [0, 'Ikke ennå. Prøv en gang til, eller se på løsningen.'];
+  const x = tall(s);
+  if (Number.isNaN(x)) return [null, 'Skriv bare tallet, for eksempel 12,5. Enheten står allerede.'];
+  const t = p.t ?? Math.max(Math.abs(p.a) * 5e-4, 1e-9);
+  if (Math.abs(x - p.a) <= t + 1e-9) return [1, 'Riktig.'];
+  if (x === -p.a) return [0, 'Tallet stemmer, men sjekk fortegnet.'];
+  for (const k of [10, 100, 1000, 10000, 1e6]) {
+    if (Math.abs(x / k - p.a) <= t) return [0, `Sifrene stemmer, men svaret er ${komma(k)} ganger for stort. Sjekk enhetene.`];
+    if (Math.abs(x * k - p.a) <= t) return [0, `Sifrene stemmer, men svaret er ${komma(k)} ganger for lite. Sjekk enhetene.`];
+  }
+  if (Math.abs(x - p.a) <= Math.abs(p.a) * .02) return [0, 'Nesten. Sjekk avrundingen, og vent med å runde av til slutt.'];
+  return [0, 'Ikke ennå. Se på stegene øverst, og prøv igjen.'];
+}
+
+function delspm(o, p, i) {
+  const id = `o${o.nr}${bok[i]}`, m = L[id] || {}, q = `${bok[i]}) ${p.q}`;
+  const felt = p.aapen ? `<textarea id="${id}">${trygg(m.s)}</textarea>`
+    : p.v ? `<select id="${id}"><option value="">Velg</option>${p.v.map(v => `<option${m.s === v ? ' selected' : ''}>${v}</option>`).join('')}</select>`
+    : `<input type="text" inputmode="${p.a < 0 ? 'text' : 'decimal'}" autocomplete="off" id="${id}" value="${trygg(m.s)}"><span>${p.u}</span>`;
+  return `<div class="sp" data-o="${o.nr}" data-i="${i}"><label for="${id}">${q}</label><div class="rad">${felt}${p.aapen ? '' : '<button class="kn" type="button" data-k="sjekk">Sjekk</button>'}<button class="kn lys" type="button" data-k="vis" aria-expanded="false">Vis løsning</button></div><p class="svar ${m.ok ? 'j' : ''}" role="status">${m.ok ? 'Riktig.' : ''}</p><div class="los" hidden>${p.aapen ? '' : `<b>${fasit(p)}</b><br>`}${p.l}</div></div>`;
+}
+const oppgaver = (d, n) => d.oppg.filter(o => o.nivaa === n).map(o => `<article class="oppg"><div><h3><b>${o.nr}</b>${o.tittel}</h3><p>${o.tekst}</p></div><div>${o.sp.map((p, i) => delspm(o, p, i)).join('')}</div></article>`).join('');
+
+function hjem() {
+  $('#side').innerHTML = `<section class="helt"><div class="bred"><div><h1>${KAP.navn}</h1><p>${KAP.intro}</p><a class="kn" href="#2-1">Start med 2.1</a></div>
+    <div class="benk"><div id="laere"></div><label for="skyv">Akselen skal være (20,0 ± 0,5) mm. Dra for å endre den.</label><input type="range" id="skyv" min="18.5" max="21.5" step="0.1" value="20.3"><div class="dom" role="status" id="dom"></div></div></div></section>
+    <div class="bred"><h2>Kapittel 2</h2><div class="kort">${KAP.deler.map(d => { const a = alle(d).length, k = klart(d); return `<a href="#${d.id}"><span class="nr">${d.nr}</span><span>${d.navn}</span><span class="bar"><i style="width:${k / a * 100}%"></i></span><small>${k} av ${a} riktig</small></a>`; }).join('')}<a href="#oppdrag"><span class="nr">✓</span><span>${KAP.oppdrag.navn}</span><span></span><small>mål ti deler</small></a></div><div class="neste"></div></div>`;
+  const vis = () => { const v = Number($('#skyv').value), ok = v >= 19.5 && v <= 20.5; $('#laere').innerHTML = FIG.laere(v); $('#dom').innerHTML = `<span>Grensemål: 19,5 mm og 20,5 mm</span><strong class="${ok ? 'j' : 'n'}">${ok ? 'Godkjent' : v < 19.5 ? 'For liten, ikke godkjent' : 'For stor, ikke godkjent'}</strong>`; };
+  $('#skyv').oninput = vis; vis();
+}
+
+function delside(d) {
+  const niv = L['niv' + d.id] || 1, i = KAP.deler.indexOf(d), neste = KAP.deler[i + 1];
+  $('#side').innerHTML = `<div class="bred"><div class="tittel"><h1><span class="nr">${d.nr}</span>${d.navn}</h1></div>${regelside(d)}<p>Flere regler og eksempler står i regelboka, ${d.rb}.</p>
+    <h2>Oppgaver</h2><div class="niv" role="group" aria-label="Velg nivå">${[1, 2, 3].map(n => `<button type="button" data-n="${n}" aria-pressed="${n === niv}">Nivå ${n}: ${NIVAA[n]}</button>`).join('')}</div><div id="liste">${oppgaver(d, niv)}</div>
+    ${kanjeg(d, (k, j) => `<li><label><input type="checkbox" id="k${d.id}-${j}" ${L[`k${d.id}-${j}`] ? 'checked' : ''}>${k}</label></li>`)}
+    <div class="neste"><a class="kn" href="#${neste ? neste.id : 'oppdrag'}">Neste: ${neste ? neste.navn : 'Verkstedoppdrag'}</a><a class="kn lys" href="#hjem">Til oversikten</a></div></div>`;
+  $('.niv').onclick = e => { const n = +e.target.dataset?.n; if (!n) return; L['niv' + d.id] = n; lagre(); document.querySelectorAll('.niv button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.n === n)); $('#liste').innerHTML = oppgaver(d, n); };
+}
+
+function oppdrag() {
+  const O = KAP.oppdrag;
+  $('#side').innerHTML = `<div class="bred"><div class="tittel"><h1>${O.navn}</h1></div><p class="ingress">${O.intro}</p><section class="slik"><h3>Slik gjør dere</h3><ol>${O.steg.map(s => `<li>${s}</li>`).join('')}</ol></section>
+    <div class="krav"><label for="basis">Basismål (mm)<input type="text" inputmode="decimal" id="basis" value="${trygg(L.basis)}"></label><label for="tol">Toleranse, ± (mm)<input type="text" inputmode="decimal" id="tol" value="${trygg(L.tol)}"></label></div>
+    <div class="maal10">${[...Array(10)].map((_, i) => `<label for="m${i}">Del ${i + 1}<input type="text" inputmode="decimal" id="m${i}" value="${trygg(L['m' + i])}"></label>`).join('')}</div>
+    <p>Regn ut selv først. Trykk på knappen når dere vil sjekke.</p><p style="margin-top:12px"><button class="kn" id="regn" type="button">Vis resultatet</button></p><div id="res" role="status"></div>
+    <section class="husk" style="margin-top:24px"><h3>Snakk sammen</h3>${O.snakk.map(s => `<p>${s}</p>`).join('')}</section><div class="neste"><a class="kn lys" href="#hjem">Til oversikten</a></div></div>`;
+  $('#regn').onclick = () => {
+    const b = tall(L.basis ?? ''), t = tall(L.tol ?? ''), m = [...Array(10)].map((_, i) => tall(L['m' + i] ?? '')).filter(x => !Number.isNaN(x));
+    if (Number.isNaN(b) || !(t > 0) || m.length < 2) { $('#res').innerHTML = '<p class="svar n">Fyll inn basismål, toleranse og minst to målinger.</p>'; return; }
+    const r = x => komma(Number(x.toFixed(3))), ned = b - t, opp = b + t, inne = x => x >= ned - 1e-9 && x <= opp + 1e-9, ok = m.filter(inne).length;
+    const lo = Math.min(ned, ...m) - t / 2, hi = Math.max(opp, ...m) + t / 2, X = v => 30 + (v - lo) / (hi - lo) * 580, hoy = {};
+    $('#res').innerHTML = `<div class="tallene"><span>Største: ${r(Math.max(...m))} mm</span><span>Minste: ${r(Math.min(...m))} mm</span><span>Gjennomsnitt: ${r(m.reduce((a, c) => a + c) / m.length)} mm</span><span>Godkjent: ${ok} av ${m.length}, ${r(Number((ok / m.length * 100).toFixed(1)))} %</span></div>
+      <svg viewBox="0 0 640 230" role="img" aria-label="Målingene på en tallinje med grensemål"><rect class="flate" x="${X(ned)}" y="20" width="${X(opp) - X(ned)}" height="150"/><path class="kant" d="M${X(ned)} 20v150M${X(opp)} 20v150"/><path class="maal" d="M20 170h600"/>${m.map(v => { const k = Math.round(X(v) / 9); hoy[k] = (hoy[k] || 0) + 1; return `<circle cx="${X(v)}" cy="${170 - 11 * hoy[k]}" r="6" fill="var(${inne(v) ? '--dyp' : '--or'})"/>`; }).join('')}${tx(X(ned), 194, r(ned) + ' mm', 'liten')}${tx(X(opp), 194, r(opp) + ' mm', 'liten')}${tx(320, 220, 'Blått felt er godkjent. Oransje målinger er utenfor.', 'liten')}</svg>`;
+  };
+}
+
+function rute() {
+  const h = location.hash.slice(1), d = KAP.deler.find(x => x.id === h);
+  $('#meny').innerHTML = [...KAP.deler.map(x => [x.id, `${x.nr} ${{ '2-1': 'Enheter', '2-1-areal': 'Areal og volum', '2-2': 'Sammensatte', '2-3': 'Usikkerhet', '2-4': 'Toleranser' }[x.id]}`]), ['oppdrag', 'Oppdrag']].map(([i, t]) => `<a href="#${i}"${i === h ? ' aria-current="page"' : ''}>${t}</a>`).join('');
+  d ? delside(d) : h === 'oppdrag' ? oppdrag() : hjem();
+  scrollTo(0, 0);
+}
+const spm = el => { const s = el.closest('.sp'), o = KAP.deler.flatMap(d => d.oppg).find(o => o.nr === +s.dataset.o); return [s, o.sp[+s.dataset.i]]; };
+function sjekk(el) { const [s, p] = spm(el), f = s.querySelector('input,select'), ut = s.querySelector('.svar'); if (!f.value.trim()) { ut.className = 'svar n'; ut.textContent = 'Skriv et svar først.'; return; } const [ok, t] = vurder(p, f.value); ut.className = 'svar ' + (ok ? 'j' : 'n'); ut.textContent = t; if (ok !== null) { L[f.id] = { s: f.value, ok: !!ok }; lagre(); } }
+$('#side').addEventListener('click', e => { const k = e.target.dataset?.k; if (k === 'sjekk') sjekk(e.target); if (k === 'vis') { const b = e.target.closest('.sp').querySelector('.los'); b.hidden = !b.hidden; e.target.textContent = b.hidden ? 'Vis løsning' : 'Skjul løsning'; e.target.setAttribute('aria-expanded', !b.hidden); } });
+$('#side').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('.sp input')) sjekk(e.target); });
+$('#side').addEventListener('input', e => { const f = e.target; if (f.type === 'checkbox') L[f.id] = f.checked; else if (/^o\d/.test(f.id)) { L[f.id] = { s: f.value, ok: false }; const u = f.closest('.sp').querySelector('.svar'); u.textContent = ''; } else if (/^(m\d|basis|tol)$/.test(f.id)) L[f.id] = f.value; else return; lagre(); });
+let klar = 0; $('#nullstill').onclick = e => { if (!klar) { klar = 1; e.target.textContent = 'Trykk en gang til for å slette alt'; setTimeout(() => { klar = 0; e.target.textContent = 'Slett svarene mine'; }, 4000); return; } L = {}; lagre(); klar = 0; e.target.textContent = 'Svarene er slettet'; rute(); };
+addEventListener('hashchange', rute); rute();
+}
