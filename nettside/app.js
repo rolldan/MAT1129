@@ -49,7 +49,7 @@ const sum = (k, f) => k.deler.reduce((s, d) => s + f(d), 0);
 function hjem() {
   $('#side').innerHTML = `<section class="helt"><div class="bred"><div><h1>Matematikk for verkstedet</h1><p>Les regelen, se et eksempel, og regn oppgaver på det nivået som passer deg. Du ser med en gang om svaret er riktig.</p><a class="kn" href="#kap-${KAPITLER[0].nr}">Start med kapittel ${KAPITLER[0].nr}</a></div>
     <div class="benk"><div id="laere"></div><label for="skyv">Akselen skal være (20,0 ± 0,5) mm. Dra for å endre den.</label><input type="range" id="skyv" min="18.5" max="21.5" step="0.1" value="20.3"><div class="dom" role="status" id="dom"></div></div></div></section>
-    <div class="bred"><h2>Kapitlene</h2><div class="kort">${KAPITLER.map(k => rad(`kap-${k.nr}`, k.nr, k.navn, sum(k, klart), sum(k, d => alle(d).length))).join('')}</div><p class="neste">Flere kapitler kommer.</p></div>`;
+    <div class="bred"><h2>Kapitlene</h2><div class="kort">${KAPITLER.map(k => rad(`kap-${k.nr}`, k.nr, k.navn, sum(k, klart), sum(k, d => alle(d).length))).join('')}</div></div>`;
   const vis = () => { const v = Number($('#skyv').value), ok = v >= 19.5 && v <= 20.5; $('#laere').innerHTML = FIG.laere(v); $('#dom').innerHTML = `<span>Grensemål: 19,5 mm og 20,5 mm</span><strong class="${ok ? 'j' : 'n'}">${ok ? 'Godkjent' : v < 19.5 ? 'For liten, ikke godkjent' : 'For stor, ikke godkjent'}</strong>`; };
   $('#skyv').oninput = vis; vis();
 }
@@ -63,9 +63,9 @@ function kapside() {
 function delside(d) {
   const niv = L['niv' + d.id] || 1, i = KAP.deler.indexOf(d), neste = KAP.deler[i + 1];
   $('#side').innerHTML = `<div class="bred"><div class="tittel"><h1><span class="nr">${d.nr}</span>${d.navn}</h1></div>${regelside(d)}<p>Flere regler og eksempler står i regelboka, ${d.rb}.</p>
-    <h2>Oppgaver</h2><div class="niv" role="group" aria-label="Velg nivå">${[1, 2, 3].map(n => `<button type="button" data-n="${n}" aria-pressed="${n === niv}">Nivå ${n}: ${NIVAA[n]}</button>`).join('')}</div><div id="liste">${oppgaver(d, niv)}</div>
+    <h2>Oppgaver</h2><div class="niv" role="group" aria-label="${d.nivaer ? 'Velg del' : 'Velg nivå'}">${nivaaer(d).map((t, j) => `<button type="button" data-n="${j + 1}" aria-pressed="${j + 1 === niv}">${t}</button>`).join('')}</div><div id="liste">${oppgaver(d, niv)}</div>
     ${kanjeg(d, (k, j) => `<li><label><input type="checkbox" id="k${d.id}-${j}" ${L[`k${d.id}-${j}`] ? 'checked' : ''}>${k}</label></li>`)}
-    <div class="neste"><a class="kn" href="#${neste ? neste.id : `oppdrag-${KAP.nr}`}">Neste: ${neste ? neste.navn : 'Verkstedoppdrag'}</a><a class="kn lys" href="#kap-${KAP.nr}">Til kapittel ${KAP.nr}</a></div></div>`;
+    <div class="neste"><a class="kn" href="#${neste ? neste.id : `oppdrag-${KAP.nr}`}">Neste: ${neste ? neste.navn : KAP.oppdrag.navn.split(':')[0]}</a><a class="kn lys" href="#kap-${KAP.nr}">Til kapittel ${KAP.nr}</a></div></div>`;
   $('.niv').onclick = e => { const n = +e.target.dataset?.n; if (!n) return; L['niv' + d.id] = n; lagre(); document.querySelectorAll('.niv button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.n === n)); $('#liste').innerHTML = oppgaver(d, n); };
 }
 

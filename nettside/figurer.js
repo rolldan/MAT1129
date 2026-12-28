@@ -1,6 +1,34 @@
 // Figurer og regelsider. Brukes både av nettsiden og av trykkutgaven.
 const tx = (x, y, t, k = '', a = 'middle') => `<text x="${x}" y="${y}" class="${k}" text-anchor="${a}">${t}</text>`;
 const FIG = {
+  // Regneark. Første rad er overskrifter. Kolonnene heter A, B, C ...
+  ark(rader = [['Vare', 'Antall', 'Pris (kr)', 'Sum (kr)'], ['Bolt', '40', '12', '=B2*C2'], ['Mutter', '60', '6', '=B3*C3'], ['Skive', '50', '5', '=B4*C4'], ['Sum', '', '', '=SUMMER(D2:D4)']], merk = '') {
+    // Siste kolonne er bredere, for der står formlene
+    const n = rader[0].length, w = 580 / (n + .4), X = k => 50 + k * w, B = k => k === n - 1 ? w * 1.4 : w, h = Math.min(34, 200 / (rader.length + 1)); let s = '';
+    for (let k = 0; k < n; k++) s += `<rect class="flate3" x="${X(k)}" y="4" width="${B(k)}" height="${h}"/>` + tx(X(k) + B(k) / 2, 4 + h / 2 + 6, 'ABCDEF'[k], 'liten');
+    rader.forEach((r, i) => {
+      const y = 4 + (i + 1) * h; s += `<rect class="flate3" x="14" y="${y}" width="36" height="${h}"/>` + tx(32, y + h / 2 + 6, i + 1, 'liten');
+      r.forEach((c, k) => { const f = c.startsWith('=') || merk === 'ABCDEF'[k] + (i + 1); s += `<rect class="${f ? 'flate' : 'hvitf'}" x="${X(k)}" y="${y}" width="${B(k)}" height="${h}"/>` + tx(X(k) + 9, y + h / 2 + 6, c, i && !f ? 'liten' : 'liten fet', 'start'); });
+    });
+    const H = (rader.length + 1) * h; let l = `M14 4v${H}M630 4v${H}`; for (let i = 0; i <= rader.length + 1; i++) l += `M14 ${4 + i * h}H630`; for (let k = 0; k < n; k++) l += `M${X(k)} 4v${H}`;
+    return `<svg viewBox="0 0 640 210" role="img" aria-label="Regneark. ${rader.map((r, i) => `Rad ${i + 1}: ${r.filter(Boolean).join(', ')}`).join('. ')}.">${s}<path class="celle" d="${l}"/></svg>`;
+  },
+  laas() { return FIG.ark([['Mva.', '1,25', ''], ['', '', ''], ['Vare', 'Uten mva.', 'Med mva.'], ['Rør', '400', '=B4*$B$1'], ['Beslag', '120', '=B5*$B$1']], 'B1'); },
+  graf() {
+    const X = v => 90 + v * 60, Y = v => 172 - v / 3200 * 150; let s = '';
+    for (let i = 0; i <= 8; i++) s += `<path class="tynn" d="M${X(i)} 22v150"/>` + tx(X(i), 194, i, 'liten'); for (const v of [1000, 2000, 3000]) s += `<path class="tynn" d="M90 ${Y(v)}h480"/>` + tx(80, Y(v) + 6, v, 'liten', 'end');
+    return `<svg class="rutenett" viewBox="0 0 640 210" role="img" aria-label="Grafene til f av x lik 500 pluss 300 x og g av x lik 400 x. De skjærer hverandre i punktet 5, 2000.">${s}<path class="ramme" d="M90 14v158h490"/><path class="kant" d="M${X(0)} ${Y(500)}L${X(8)} ${Y(2900)}"/><path class="pil" d="M${X(0)} ${Y(0)}L${X(8)} ${Y(3200)}"/><circle class="aksf" cx="${X(5)}" cy="${Y(2000)}" r="7"/>${tx(X(5) + 12, Y(2000) + 22, '(5, 2000)', 'mid', 'start')}${tx(X(8) + 8, Y(2900) + 14, 'f', 'mid', 'start')}${tx(X(8) + 8, Y(3200) + 2, 'g', 'mid', 'start')}${tx(98, 16, 'kr', 'liten', 'start')}${tx(618, 194, 'timer', 'liten', 'end')}</svg>`;
+  },
+  fire() {
+    return `<svg viewBox="0 0 640 210" role="img" aria-label="Fire steg: les, planlegg, regn og svar.">${DEF}${[['1', 'Les', 'Hva vet jeg?'], ['2', 'Planlegg', 'Hvilken formel?'], ['3', 'Regn', 'Vis utregningen'], ['4', 'Svar', 'Enhet og setning']].map(([n, a, b], i) => { const x = 16 + i * 156; return `<rect class="flate" x="${x}" y="52" width="140" height="108"/><rect class="ramme" x="${x}" y="52" width="140" height="108"/><circle class="aksf" cx="${x + 70}" cy="52" r="19"/>${tx(x + 70, 60, n, 'mid hvit')}${tx(x + 70, 106, a, 'stor')}${tx(x + 70, 138, b, 'liten')}`; }).join('')}</svg>`;
+  },
+  tid() {
+    return `<svg viewBox="0 0 640 210" role="img" aria-label="Eksamen varer i fire timer. Del 1 er den første timen på papir. Del 2 er de neste tre timene.">${FIG.biter(40, 60, 64, [[140, 'Del 1', 'aksf'], [420, 'Del 2', 'flate']])}${[0, 1, 2, 3, 4].map(i => `<path class="maal" d="M${40 + i * 140} 124v14"/>` + tx(40 + i * 140, 160, i, 'mid')).join('')}${tx(110, 44, '1 time på papir', 'liten')}${tx(390, 44, '3 timer, digitalt eller på papir', 'liten')}${tx(320, 192, 'Timer', 'liten')}</svg>`;
+  },
+  steg() {
+    const b = (x, o, u) => `<rect class="flate" x="${x}" y="58" width="132" height="84"/><rect class="ramme" x="${x}" y="58" width="132" height="84"/>` + tx(x + 66, 94, o, 'mid') + tx(x + 66, 124, u, 'liten');
+    return `<svg viewBox="0 0 640 210" role="img" aria-label="Oppgaven deles i steg: volum 282,7 kubikkcentimeter, masse 2,205 kilogram, og 25 aksler på omtrent 55 kilogram.">${DEF}${b(8, 'Mål', 'd og lengde')}${b(172, 'Volum', '282,7 cm³')}${b(336, 'Masse', '2,205 kg')}${b(500, '25 aksler', '≈ 55 kg')}${[142, 306, 470].map(x => `<path class="pil" d="M${x} 100h26" marker-end="url(#p1)"/>`).join('')}${tx(320, 186, 'Ett steg om gangen', 'liten')}</svg>`;
+  },
   // Vannrett stolpe delt i biter: b = [[bredde, tekst, klasse], ...]
   biter(x, y, h, b) { let s = ''; for (const [w, t, k] of b) { s += `<rect class="${k}" x="${x}" y="${y}" width="${w}" height="${h}"/><rect class="ramme" x="${x}" y="${y}" width="${w}" height="${h}"/>` + tx(x + w / 2, y + h / 2 + 7, t, /aksf/.test(k) ? 'mid hvit' : 'mid'); x += w; } return s; },
   overtid() {

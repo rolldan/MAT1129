@@ -2,6 +2,7 @@
 const { KAPITLER } = require('./last.js'); const π = Math.PI;
 const snitt = a => a.reduce((x, y) => x + y) / a.length, sd = a => Math.sqrt(snitt(a.map(x => (x - snitt(a)) ** 2))), med = a => { const s = [...a].sort((x, y) => x - y), m = s.length / 2; return m % 1 ? s[m - .5] : (s[m - 1] + s[m]) / 2; };
 const ann = (lån, r, n) => { let lav = 0, høy = lån * 2; for (let i = 0; i < 80; i++) { const T = (lav + høy) / 2; let g = lån; for (let k = 0; k < n; k++) g = g * (1 + r) - T; if (g > 0) lav = T; else høy = T; } return lav; };
+const DRE = [25.01,24.98,25.03,25.06,25,24.99,25.04,25.02,25.07,25];
 const SKO = [41,42,42,43,41,44,42,43,42,45,43,42], DAG = [...Array(8).fill(0),...Array(6).fill(1),...Array(4).fill(2),3,3], LONN = [48e4,49e4,5e5,51e4,52e4,14e5];
 const F = { 0: {
 'Hva kommer først?':[6+2*5,20-12/4,(6+2)*5,18/3+4],'Desimaltall':[7.4+2.8,15-3.6,2.5*6,8.4/4],'Flytt kommaet':[3.7*10,.45*100,62/10,850/1000],
@@ -73,6 +74,16 @@ const F = { 0: {
 'Avbetaling':[500,24*449-9e3],'Rente per måned':[90,360],'Gjeld som vokser':[8160,8e3*1.02**6,8e3*1.02**12],'Forbrukslån':[42300,12300,41],'Purring og inkasso':[985,38500/600],'Bare minstebeløpet':[200,9900],'Råd til en venn':[(1.019**12-1)*100],
 'Til kroner':[580,1224],'Fra kroner':[2320/11.6,510/10.2],'Kurs for 100':[1.55,124],'Deler fra Tyskland':[39*11.8,135*11.8,1950-135*11.8],'Med mva.':[2100,2625],'Finn kursen':[11.5,13.39],'Kursen endrer seg':[4e3*11.97-4e3*11.4,(11.97/11.4-1)*100],'Handletur':[2940/1.05,2205,2],
 'Selvkost':[3e3,2800],'Legg til mva.':[1250,4500],'Ta bort mva.':[2e3,700],'Fortjeneste':[4800,6e3,1200],'Port på bestilling':[1530,1530+420+5400,7350*1.375],'Svinn i kalkylen':[43.2,2592],'Fra pris til fortjeneste':[12e3,20,13500/1.25-1e4],'Hvor mange må du lage?':[300,20,9e3]
+}, 7: {
+'Løs i CAS':[28/4,8/.4,28/4],'Les punktet':[3,450],'Statistikk med liste':[snitt([12.1,11.8,12,12.3,11.8]),med([12.1,11.8,12,12.3,11.8]),sd([12.1,11.8,12,12.3,11.8])],'To mobilavtaler':[100/.4,199+125],'Snu med CAS':[6e4/(30*π)],'Når er tanken tom?':[240/15,150/15],'Størst mulig areal':[21,5,25],
+'Hva blir svaret?':[30,10,12,1.5],'Potens og parentes':[10,5,7],'Kopier nedover':[270],'Bestilling':[540,380,20*25+12*45+4*95],'Tell og rund av':[4,3,snitt([3,5,3,4,3,5,2,3]),3.14],'Finn feilen i arket':[60,150],'Areal av sirkler':[100*π],
+'Lås riktig celle':[1350],'Uten lås':[0],'Tall til AVDRAG':[36,.5],'Finn terminbeløpet':[ann(6e4,.005,36),36*ann(6e4,.005,36),36*ann(6e4,.005,36)-6e4],'Kalkyle i arket':[4e3,5e3],'Låneplan':[15e3,18e3,[90,75,60,45,30,15].reduce((a,b)=>a+b)*50]
+}, 8: {
+'Finn det du trenger':[45*.07,45*.07*21],'Finn feilen i løsningen':[500*π],'Avrunding underveis':[Math.round(63*π)*200,200*63*π,Math.round(63*π)*200-200*63*π],
+'Rask regning':[30,20,70,8],'Gjør om til enheten':[320,.45,2500,1.5],'Tre likninger':[7,9,8],'Blanding og toleranse':[8,35.3],'Plate og ramme':[200,2400,2200],'Fire målinger':[snitt([14,18,15,17]),med([14,18,15,17]),4],'Fart uten kalkulator':[1/3,90,75],'Pris og prosent':[880,800*1.1*.9],
+'Rør på tilbud':[2086,2086*.9,2086*.9*1.25],'Turtall på fresen':[4e4/(16*π)],'Oljetank':[π*.36*1500,π*.36*1500*.88,π*.36*1500/35],'Skråstag':[Math.hypot(3.2,1.8),10+Math.hypot(3.2,1.8),2.5*(10+Math.hypot(3.2,1.8))],'Verktøy på lån':[ann(24e3,.01,24),24*ann(24e3,.01,24)-24e3],'Kjøpe eller leie':[45e3/750,2.4],'Kvalitet på dreiebenken':[DRE.filter(x=>x>=24.95&&x<=25.05).length,snitt(DRE),sd(DRE)],
+'Enheter og regning':[1350,200,6],'Prosent':[300,900],'Betong til en støp':[15,45],'Rampe':[5],'Grensemål':[47.8],'Likning og formel':[7,4],'Målestokk 1 : 20':[180,20],'Diagram over fravær':[60,30],
+'Verktøykassa':[50*30+100*20+60*20,4700*.2*7.8/1e3,30],'Lønn og skatt':[195*165,195*165*.77,43200],'Dreiing av aksel':[11e4/(65*π),Math.atan(6/240)*180/π],'Nye hjul':[16*25.4+258,1e6/(π*(16*25.4+258))],'Trykk i sylinder':[16*π,12e6*π*.04**2/1e3,12e6*π*.04**2/9.81/1e3],'To lån':[38400,3e5*.07,ann(12e4,.07,4)],'Tilbud til en kunde':[12*(3.5*78+1.5*520)+1500,(12*(3.5*78+1.5*520)+1500)*1.18*1.25]
 } };
 const FLERE = { 'Finn feilen 1.1':[10/5], 'Finn feilen 1.2':[300*.05], 'Finn feilen 0.1':[4+6*3], 'Finn feilen 0.2':[-5+12], 'Finn feilen 0.3':[2/3+1/4], 'Volum 2.1':{ 204:[2500,.75,.4], 216:[4,2000,350,1.5] } };
 const sfd = (a, b) => b ? sfd(b, a % b) : a, verdi = s => { const m = s.match(/^(?:(\d+) )?(\d+)\/(\d+)$/); return { v: +(m[1] || 0) + m[2] / m[3], kort: sfd(+m[2], +m[3]) === 1 }; };
