@@ -1,5 +1,8 @@
 // Regner ut alle tallsvar og brøksvar på nytt, uavhengig av kapittelfilene
 const { KAPITLER } = require('./last.js'); const π = Math.PI;
+const snitt = a => a.reduce((x, y) => x + y) / a.length, sd = a => Math.sqrt(snitt(a.map(x => (x - snitt(a)) ** 2))), med = a => { const s = [...a].sort((x, y) => x - y), m = s.length / 2; return m % 1 ? s[m - .5] : (s[m - 1] + s[m]) / 2; };
+const ann = (lån, r, n) => { let lav = 0, høy = lån * 2; for (let i = 0; i < 80; i++) { const T = (lav + høy) / 2; let g = lån; for (let k = 0; k < n; k++) g = g * (1 + r) - T; if (g > 0) lav = T; else høy = T; } return lav; };
+const SKO = [41,42,42,43,41,44,42,43,42,45,43,42], DAG = [...Array(8).fill(0),...Array(6).fill(1),...Array(4).fill(2),3,3], LONN = [48e4,49e4,5e5,51e4,52e4,14e5];
 const F = { 0: {
 'Hva kommer først?':[6+2*5,20-12/4,(6+2)*5,18/3+4],'Desimaltall':[7.4+2.8,15-3.6,2.5*6,8.4/4],'Flytt kommaet':[3.7*10,.45*100,62/10,850/1000],
 'Skruer i esker':[5*24,5*24+17],'Vekta på lasset':[6*3.5,4*2.2,6*3.5+4*2.2],'Potens og brøkstrek':[3**2+4,2*5**2,(12+8)/4,30/(2*5)],'Kalkulatoren':[14+6/2,(14+6)/2],
@@ -56,6 +59,20 @@ const F = { 0: {
 'Finn turtallet':[3e4/(20*π),12e4/(50*π)],'Finn skjærehastigheten':[π*15,π*12],'Velg trinn':[9e4/(60*π)],'Er farten riktig?':[π*27],'To bor':[25e3/(5*π),25e3/(10*π)],'Slipeskive':[π*.23*6500/60,Math.floor(80*60/(π*.23)/100)*100],'Akselen blir tynnere':[π*32,π*20,1e5/(50*π)],
 'Gjør om trykk':[300,2.5,4],'Kraft på areal':[300,1600],'Fra masse til kraft':[981,490.5],'Stempel':[.0025,2e3/.0025/1e3,8],'Trykkluftsylinder':[6e5,6e5*.002],'Jekken':[15,3750,600],'Vakuumløfter':[π*.15**2,1e4*π*.15**2,Math.ceil(280*9.81/(1e4*π*.15**2))],'Lastebil på plen':[117720,117720/.24/1e3,117720/1.2/1e3],
 'Ohms lov':[12,3,24],'Effekt':[2300,60],'Energi':[12,4],'Tåler kursen dette?':[3680,3500/230],'To tannhjul':[150,600],'Strømregningen':[240,360],'Finn antall tenner':[1440*15/360,4],'Girkasse med to trinn':[600,200,(50/20)*(75/25)]
+}, 5: {
+'Tell opp':[...[42,43].map(x=>SKO.filter(y=>y===x).length),SKO.filter(y=>y>43).length],'Relativ frekvens':[25,30,6],'Verktøy som mangler':[20,45,18],'Reisetid':[25,18,1800/25],'Fra prosent til antall':[60*.35,25,15],'Hvem spør du?':[40/3.2,28/40*320],'Hull i tabellen':[.25,36/.45,20],
+'Les stolpene':[9,32],'Vinkel i sektor':[180,90,36],'Tida på verkstedet':[225,90,45],'Olje som kjøles':[60,25],'Fra vinkel til prosent':[126/3.6,40*126/360],'Histogram':[27/50*100],'Lag det selv':[120,39/120*360],
+'Se på aksen':[1040,1e3],'Virkelig forskjell':[2,5],'Reklame for olje':[.02],'Ulykker på to arbeidsplasser':[3,6],'Figurer som vokser':[4],'Kuttet akse':[2,20],'Skriv om overskriften':[400/41],
+'Gjennomsnitt':[snitt([4,6,8,10]),snitt([12,15,18]),snitt([2,3,3,5,7])],'Median':[med([7,3,9,4,5]),med([10,2,6,8]),med([1,1,2,50,3])],'Typetall':[10],'Feil per dag':[DAG.reduce((a,b)=>a+b),snitt(DAG),med(DAG),0],'Lønn i en liten bedrift':[snitt(LONN),med(LONN)],'Måling av aksel':[snitt([24.98,25.02,25.01,24.97,25.02]),med([24.98,25.02,25.01,24.97,25.02])],'Tallet som mangler':[200,200-38-41-42-39],'To skift':[920,46],
+'Variasjonsbredde':[9,.5,11],'Bruk regneark':[sd([10,12,14,16,18]),0],'To maskiner':[snitt([50.1,49.9,50,50]),snitt([50.6,49.4,50.3,49.7]),1.2],'Standardavvik på aksler':[20,sd([20.02,19.98,20.01,19.99,20])],'Leveringstid':[snitt([1,9,2,8,5]),sd([4,5,5,6,5]),sd([1,9,2,8,5])],'Én måling er feil':[9.9,.4,snitt([30.1,29.9,30,30.2,39.8])-snitt([30.1,29.9,30,30.2,29.8])],'Stabil prosess':[.09]
+}, 6: {
+'Lønn for uka':[3800,7500],'Overtidstillegg':[280,300,400],'Akkord':[1400,280],'Timelønn og årslønn':[507e3/1950,230*1950,507e3/12],'Lærlinglønn':[.4*48e4,.4*4e4,.1*4e4],'Uke med overtid':[8250,220*(4.5+4),220*(37.5+8.5)],'Mangler det noe?':[3240,(3024/2160-1)*100,216],'Fast lønn eller akkord':[240,75/30],
+'Skattetrekk':[3e3,8e3],'Nettolønn':[14400,18600],'Feriepenger':[10200,24480],'Lønnsslippen':[31800,31800*.24,31800*.76],'To satser':[32640,38400,320e3*.018],'Fradrag før skatt':[29500,29500/4,29500*.75],'Hvor mange prosent?':[5300,100-21200/265,24e3/(21200/26500)],'Feriepenger og lønn':[85e3,10200,204e3*.12],
+'Resultat':[1500,-800],'Avvik':[300,-300],'Hva koster bilen?':[700,1800,8400+13200],'Regnskap for et prosjekt':[18e3,18800,10],'Sparemål':[2500,8],'Få budsjettet i balanse':[1e3,1000/23],'Bedriften':[6e4,15e3,165e3/.75],
+'Rente i ett år':[1500,11e3],'Penger på konto':[1e4*1.03**2,5e3*1.04**3],'Serielån':[2e4,24e3,23e3],'Annuitetslån i regneark':[ann(1e5,.05,5),5*ann(1e5,.05,5),5*ann(1e5,.05,5)-1e5],'Vente eller låne?':[12,3e3],'Billån med månedlig betaling':[ann(2e5,.0075,60),60*ann(2e5,.0075,60),1500,ann(2e5,.0075,60)-1500],'Når er beløpet doblet?':[4e4*1.06**10,Math.ceil(Math.log(2)/Math.log(1.06))],
+'Avbetaling':[500,24*449-9e3],'Rente per måned':[90,360],'Gjeld som vokser':[8160,8e3*1.02**6,8e3*1.02**12],'Forbrukslån':[42300,12300,41],'Purring og inkasso':[985,38500/600],'Bare minstebeløpet':[200,9900],'Råd til en venn':[(1.019**12-1)*100],
+'Til kroner':[580,1224],'Fra kroner':[2320/11.6,510/10.2],'Kurs for 100':[1.55,124],'Deler fra Tyskland':[39*11.8,135*11.8,1950-135*11.8],'Med mva.':[2100,2625],'Finn kursen':[11.5,13.39],'Kursen endrer seg':[4e3*11.97-4e3*11.4,(11.97/11.4-1)*100],'Handletur':[2940/1.05,2205,2],
+'Selvkost':[3e3,2800],'Legg til mva.':[1250,4500],'Ta bort mva.':[2e3,700],'Fortjeneste':[4800,6e3,1200],'Port på bestilling':[1530,1530+420+5400,7350*1.375],'Svinn i kalkylen':[43.2,2592],'Fra pris til fortjeneste':[12e3,20,13500/1.25-1e4],'Hvor mange må du lage?':[300,20,9e3]
 } };
 const FLERE = { 'Finn feilen 1.1':[10/5], 'Finn feilen 1.2':[300*.05], 'Finn feilen 0.1':[4+6*3], 'Finn feilen 0.2':[-5+12], 'Finn feilen 0.3':[2/3+1/4], 'Volum 2.1':{ 204:[2500,.75,.4], 216:[4,2000,350,1.5] } };
 const sfd = (a, b) => b ? sfd(b, a % b) : a, verdi = s => { const m = s.match(/^(?:(\d+) )?(\d+)\/(\d+)$/); return { v: +(m[1] || 0) + m[2] / m[3], kort: sfd(+m[2], +m[3]) === 1 }; };

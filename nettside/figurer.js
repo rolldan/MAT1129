@@ -1,6 +1,65 @@
 // Figurer og regelsider. Brukes både av nettsiden og av trykkutgaven.
 const tx = (x, y, t, k = '', a = 'middle') => `<text x="${x}" y="${y}" class="${k}" text-anchor="${a}">${t}</text>`;
 const FIG = {
+  // Vannrett stolpe delt i biter: b = [[bredde, tekst, klasse], ...]
+  biter(x, y, h, b) { let s = ''; for (const [w, t, k] of b) { s += `<rect class="${k}" x="${x}" y="${y}" width="${w}" height="${h}"/><rect class="ramme" x="${x}" y="${y}" width="${w}" height="${h}"/>` + tx(x + w / 2, y + h / 2 + 7, t, /aksf/.test(k) ? 'mid hvit' : 'mid'); x += w; } return s; },
+  overtid() {
+    return `<svg viewBox="0 0 640 210" role="img" aria-label="Vanlig timelønn er 210 kroner. Med 50 prosent overtidstillegg blir det 315 kroner per time.">${tx(40, 24, 'Vanlig time', 'liten', 'start')}${FIG.biter(40, 34, 48, [[340, '210 kr', 'flate']])}${tx(40, 114, 'Overtid med 50 % tillegg', 'liten', 'start')}${FIG.biter(40, 124, 48, [[340, '210 kr', 'flate'], [170, '105 kr', 'aksf']])}${tx(40, 200, '210 kr · 1,50 = 315 kr per time', 'mid', 'start')}</svg>`;
+  },
+  netto() {
+    return `<svg viewBox="0 0 640 210" role="img" aria-label="Bruttolønn 28 000 kroner delt i nettolønn 21 840 kroner og skatt 6160 kroner.">${tx(40, 24, 'Bruttolønn', 'liten', 'start')}${FIG.biter(40, 34, 48, [[560, '28 000 kr', 'flate']])}${tx(40, 114, 'Nettolønn', 'liten', 'start')}${tx(600, 114, 'Skatt', 'liten', 'end')}${FIG.biter(40, 124, 48, [[436, '21 840 kr = 78 %', 'flate'], [124, '22 %', 'aksf']])}${tx(40, 200, '28 000 kr · 0,78 = 21 840 kr', 'mid', 'start')}</svg>`;
+  },
+  budsjett() {
+    const p = [['Mat', 3500, 4060], ['Transport', 2200, 2050], ['Annet', 1800, 1900]]; let s = '';
+    p.forEach(([n, b, r], i) => { const x = 120 + i * 165, h = v => v / 4500 * 120; s += `<rect class="flate3" x="${x}" y="${160 - h(b)}" width="52" height="${h(b)}"/><rect class="aksf2" x="${x + 54}" y="${160 - h(r)}" width="52" height="${h(r)}"/>` + tx(x + 24, 153 - h(b), b, 'liten') + tx(x + 82, 153 - h(r), r, 'liten') + tx(x + 53, 184, n, 'liten'); });
+    return `<svg viewBox="0 0 640 210" role="img" aria-label="Budsjett og regnskap i kroner. Mat 3500 og 4060, transport 2200 og 2050, annet 1800 og 1900.">${s}<path class="ramme" d="M90 160h510"/><rect class="flate3" x="380" y="8" width="16" height="16"/>${tx(402, 22, 'Budsjett', 'liten', 'start')}<rect class="aksf2" x="490" y="8" width="16" height="16"/>${tx(512, 22, 'Regnskap', 'liten', 'start')}</svg>`;
+  },
+  laan() {
+    const d = (x0, L, t) => { let s = '', r = 100; L.forEach((a, i) => { const x = x0 + i * 44, ha = a * 3, hr = r * .1 * 3; s += `<rect class="flate" x="${x}" y="${(160 - ha).toFixed(1)}" width="34" height="${ha.toFixed(1)}"/><rect class="aksf" x="${x}" y="${(160 - ha - hr).toFixed(1)}" width="34" height="${hr.toFixed(1)}"/>`; r -= a; }); return s + `<path class="ramme" d="M${x0 - 10} 160h230"/>` + tx(x0 + 104, 186, t, 'mid'); };
+    const T = 10 / (1 - 1.1 ** -5), ann = []; let r = 100; for (let i = 0; i < 5; i++) { ann.push(T - r * .1); r -= T - r * .1; }
+    return `<svg viewBox="0 0 640 210" role="img" aria-label="Serielån har like store avdrag, og terminbeløpet synker. Annuitetslån har like store terminbeløp, og avdraget øker.">${d(80, [20, 20, 20, 20, 20], 'Serielån')}${d(370, ann, 'Annuitetslån')}<rect class="flate" x="210" y="8" width="16" height="16"/>${tx(232, 22, 'avdrag', 'liten', 'start')}<rect class="aksf" x="330" y="8" width="16" height="16"/>${tx(352, 22, 'renter', 'liten', 'start')}</svg>`;
+  },
+  kreditt() { return FIG.linje([0, 1, 2, 3, 4, 5].map(n => [n, Math.round(10000 * 1.02 ** (12 * n))]), 'Gjeld i kroner når 10 000 kr vokser med 2 % i måneden', 35000, 10000, 'år'); },
+  valuta() {
+    const b = (x, o, u) => `<rect class="flate" x="${x}" y="58" width="190" height="84"/><rect class="ramme" x="${x}" y="58" width="190" height="84"/>` + tx(x + 95, 94, o, 'stor') + tx(x + 95, 126, u, 'liten');
+    return `<svg viewBox="0 0 640 210" role="img" aria-label="80 euro ganger 11,50 er 920 kroner. 920 kroner delt på 11,50 er 80 euro.">${DEF}${b(40, '80 euro', 'utenlandske penger')}${b(410, '920 kr', 'norske kroner')}<path class="pil" d="M240 82h158" marker-end="url(#p1)"/><path class="pil" d="M400 122H242" marker-end="url(#p1)"/>${tx(320, 68, '· 11,50', 'aks')}${tx(320, 148, ': 11,50', 'aks')}${tx(320, 188, 'Kursen er 11,50 kr for 1 euro', 'liten')}</svg>`;
+  },
+  kalkyle() {
+    return `<svg viewBox="0 0 640 210" role="img" aria-label="Selvkost 8000 kroner. Med 15 prosent fortjeneste 9200 kroner. Med 25 prosent merverdiavgift 11 500 kroner.">${tx(30, 24, 'Selvkost', 'liten', 'start')}${FIG.biter(30, 32, 34, [[400, '8000 kr', 'flate']])}${tx(30, 90, 'Med 15 % fortjeneste', 'liten', 'start')}${FIG.biter(30, 98, 34, [[460, '9200 kr', 'flate']])}${tx(30, 156, 'Med 25 % mva.: 11 500 kr', 'liten', 'start')}${FIG.biter(30, 164, 34, [[460, '9200 kr', 'flate'], [115, '2300 kr', 'aksf']])}</svg>`;
+  },
+  // Diagrammer. data = [[navn, verdi], ...]. Aksen går fra min til maks med hopp på steg.
+  stolper(data = [['Målefeil', 8], ['Riper', 6], ['Feil hull', 4], ['Annet', 2]], navn = 'Antall avvik', maks = 10, steg = 2, min = 0) {
+    const Y = v => 170 - (v - min) / (maks - min) * 130, b = 520 / data.length; let s = '';
+    for (let v = min; v <= maks; v += steg) s += `<path class="tynn" d="M90 ${Y(v)}h530"/>` + tx(80, Y(v) + 6, komma(v), 'liten', 'end');
+    data.forEach(([n, v], i) => { const x = 95 + i * b + b * .2; s += `<rect class="aksf2" x="${x.toFixed(1)}" y="${Y(v).toFixed(1)}" width="${(b * .6).toFixed(1)}" height="${(170 - Y(v)).toFixed(1)}"/>` + tx(x + b * .3, Y(v) - 7, komma(v), 'mid') + tx(x + b * .3, 194, n, 'liten'); });
+    return `<svg class="rutenett" viewBox="0 0 640 210" role="img" aria-label="Stolpediagram. ${navn}: ${data.map(d => d[0] + ' ' + komma(d[1])).join(', ')}. Aksen starter på ${komma(min)}.">${s}<path class="ramme" d="M90 40v130h530"/>${tx(90, 22, navn, 'liten', 'start')}</svg>`;
+  },
+  linje(data = [[0, 100], [10, 75], [20, 60], [30, 50], [40, 45]], navn = 'Temperatur (°C)', maks = 100, steg = 20, xnavn = 'min') {
+    const n = data.length - 1, X = i => 90 + i * 500 / n, Y = v => 170 - v / maks * 130; let s = '';
+    for (let v = 0; v <= maks; v += steg) s += `<path class="tynn" d="M90 ${Y(v)}h520"/>` + tx(80, Y(v) + 6, komma(v), 'liten', 'end');
+    data.forEach(([x], i) => { s += `<path class="tynn" d="M${X(i)} 40v130"/>` + tx(X(i), 194, i === n ? `${x} ${xnavn}` : x, 'liten'); });
+    return `<svg class="rutenett" viewBox="0 0 640 210" role="img" aria-label="Linjediagram. ${navn}: ${data.map(d => `${d[0]} ${xnavn} ${d[1]}`).join(', ')}.">${s}<path class="ramme" d="M90 40v130h520"/><path class="kant" d="M${data.map((d, i) => `${X(i)} ${Y(d[1])}`).join('L')}"/>${data.map((d, i) => `<circle class="aksf" cx="${X(i)}" cy="${Y(d[1])}" r="6"/>`).join('')}${tx(90, 22, navn, 'liten', 'start')}</svg>`;
+  },
+  telling() {
+    const t = (x, y, n) => { let s = ''; for (let i = 0; i < n; i++) s += i % 5 === 4 ? `<path class="pil" d="M${x + Math.floor(i / 5) * 62 - 6} ${y + 24}l50 -20"/>` : `<path class="ramme" d="M${x + Math.floor(i / 5) * 62 + i % 5 * 12} ${y}v28"/>`; return s; };
+    return `<svg viewBox="0 0 640 210" role="img" aria-label="Tellestreker: målefeil 8, riper 6, feil hull 4, annet 2. Til sammen 20.">${[['Målefeil', 8], ['Riper', 6], ['Feil hull', 4], ['Annet', 2]].map(([n, v], i) => tx(60, 40 + i * 40, n, 'mid', 'start') + t(230, 18 + i * 40, v) + tx(470, 40 + i * 40, v, 'stor')).join('')}<path class="ramme" d="M50 172h460"/>${tx(60, 200, 'I alt', 'mid', 'start')}${tx(470, 200, '20', 'stor')}</svg>`;
+  },
+  trediagram() {
+    return `<svg viewBox="0 0 640 210" role="img" aria-label="Et stolpediagram, et linjediagram og et sektordiagram."><rect class="aksf2" x="50" y="100" width="30" height="60"/><rect class="aksf2" x="95" y="60" width="30" height="100"/><rect class="aksf2" x="140" y="84" width="30" height="76"/><path class="ramme" d="M35 40v120h150"/><path class="ramme" d="M245 40v120h150"/><path class="kant" d="M250 140l45 -30l45 10l45 -65"/><circle class="aksf" cx="295" cy="110" r="5"/><circle class="aksf" cx="340" cy="120" r="5"/><circle class="aksf" cx="385" cy="55" r="5"/><circle class="flate" cx="530" cy="100" r="62"/><path class="aksf2" d="M530 100V38A62 62 0 0 1 530 162z"/><path class="aksf" d="M530 100V162A62 62 0 0 1 471 81z"/><path class="ramme" d="M530 38v124M530 100L471 81"/><circle class="ramme" cx="530" cy="100" r="62"/>${tx(110, 194, 'Sammenligne', 'liten')}${tx(320, 194, 'Utvikling', 'liten')}${tx(530, 194, 'Deler av en helhet', 'liten')}</svg>`;
+  },
+  kuttet() {
+    const d = (x, a, b, t, h) => `<path class="ramme" d="M${x} 36v124h200"/><rect class="aksf2" x="${x + 30}" y="${160 - a}" width="56" height="${a}"/><rect class="aksf2" x="${x + 114}" y="${160 - b}" width="56" height="${b}"/>` + tx(x + 58, 152 - a, '96', 'mid') + tx(x + 142, 152 - b, '100', 'mid') + tx(x - 8, 166, t, 'aks', 'end') + tx(x + 58, 180, 'A', 'liten') + tx(x + 142, 180, 'B', 'liten') + tx(x + 100, 204, h, 'liten');
+    return `<svg viewBox="0 0 640 210" role="img" aria-label="De samme tallene, 96 og 100, i to diagrammer. Når aksen starter på 92, ser B dobbelt så stor ut. Når den starter på 0, er de nesten like.">${d(70, 50, 100, '92', 'Aksen starter på 92')}${d(390, 96, 100, '0', 'Aksen starter på 0')}</svg>`;
+  },
+  sentral() {
+    const X = v => 70 + (v - 10) * 62, p = [[11, 0], [12, 0], [15, 0], [15, 1], [17, 0]]; let s = '';
+    for (let v = 10; v <= 18; v++) s += `<path class="maal" d="M${X(v)} 124v12"/>` + tx(X(v), 158, v, 'liten');
+    return `<svg viewBox="0 0 640 210" role="img" aria-label="Verdiene 11, 12, 15, 15 og 17 på en tallinje. Gjennomsnittet er 14. Medianen og typetallet er 15."><path class="maal" d="M50 130h540"/>${s}${p.map(([v, h]) => `<circle class="aksf2" cx="${X(v)}" cy="${108 - h * 28}" r="12"/>`).join('')}<path class="kant" d="M${X(14)} 60v70"/><path class="pil" d="M${X(15)} 50v18"/>${tx(X(14) - 10, 50, 'gjennomsnitt 14', 'mid', 'end')}${tx(X(15) - 4, 40, 'median og typetall 15', 'aks', 'start')}${tx(X(14), 194, 'Masse i gram', 'liten')}</svg>`;
+  },
+  spredning() {
+    const r = (y, d, n) => tx(60, y + 6, n, 'mid', 'start') + `<path class="maal" d="M190 ${y}h400"/><path class="kant" d="M390 ${y - 26}v52"/>` + d.map(v => `<circle class="aksf" cx="${390 + v * 28}" cy="${y}" r="9"/>`).join('') + `<path class="pilr" d="M${390 + d[0] * 28} ${y + 34}h${(d.at(-1) - d[0]) * 28}"/>`;
+    return `<svg viewBox="0 0 640 210" role="img" aria-label="To maskiner med samme gjennomsnitt. Maskin A har liten spredning, og maskin B har stor spredning.">${r(50, [-1.6, -.8, 0, .8, 1.6], 'Maskin A')}${r(134, [-6, -3.4, .4, 3, 6], 'Maskin B')}${tx(390, 16, 'samme gjennomsnitt', 'liten')}${tx(390, 200, 'variasjonsbredde', 'liten')}</svg>`;
+  },
   vekt() {
     const b = (x, y, t, k, w = 44) => `<rect class="${k}" x="${x}" y="${y}" width="${w}" height="34"/><rect class="ramme" x="${x}" y="${y}" width="${w}" height="34"/>` + tx(x + w / 2, y + 24, t, k === 'aksf' ? 'mid hvit' : 'mid');
     return `<svg viewBox="0 0 640 210" role="img" aria-label="Vekt i balanse. På venstre side ligger to x og tallet 5. På høyre side ligger 11. Begge sider er like."><path class="kant" d="M100 122h440M320 122v60M270 182h100"/>${b(130, 88, 'x', 'aksf')}${b(178, 88, 'x', 'aksf')}${b(226, 88, '5', 'flate')}${b(400, 88, '11', 'flate', 100)}${tx(320, 34, '2x + 5 = 11', 'stor')}${tx(320, 64, 'Ta bort 5 på begge sider: 2x = 6, så x = 3', 'liten')}${tx(320, 80, '', 'liten')}</svg>`;
