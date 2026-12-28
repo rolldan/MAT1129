@@ -2,12 +2,16 @@
 
 Lærebok og nettside i matematikk 1P-Y for vg1 teknologi- og industrifag.
 
-- `nettside/` er nettsiden. Åpne `index.html` i en nettleser. Alt innholdet i kapittel 2 ligger i `kap2.js`.
-- `nettside/trykk.html` er trykkutgaven av det samme innholdet.
-- `trykk/` har ferdige PDF-er.
+Elevsiden: https://rolldan.github.io/MAT1129/
+
+- `nettside/` er nettsiden. Åpne `index.html` i en nettleser. Hvert kapittel har sin egen fil, for eksempel `kap0.js`. Formatet er forklart i `felles.js`.
+- `nettside/trykk.html?kap=0` er trykkutgaven av det samme innholdet.
+- `nettside/pdf/` har ferdige PDF-er.
 - `verktoy/kontroll.js` regner ut alle tallsvarene i fasiten på nytt: `node verktoy/kontroll.js`
 
-`verktoy/pdf.js` lager PDF, og `verktoy/test.js` prøver alle oppgavene på nettsiden. Begge trenger Playwright og en lokal server:
+Nytt kapittel: Lag `kapN.js`, og legg fila til i `index.html` og `trykk.html`.
+
+`verktoy/pdf.js` lager PDF-ene, og `verktoy/test.js` prøver alle oppgavene på nettsiden. Begge trenger Playwright og en lokal server:
 
 ```
 npm install playwright && npx playwright install chromium

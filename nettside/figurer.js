@@ -1,6 +1,24 @@
 // Figurer og regelsider. Brukes både av nettsiden og av trykkutgaven.
 const tx = (x, y, t, k = '', a = 'middle') => `<text x="${x}" y="${y}" class="${k}" text-anchor="${a}">${t}</text>`;
 const FIG = {
+  rekke() {
+    const k = (x, w, t) => `<path class="pilr" d="M${x} 62v12h${w}v-12M${x + w / 2} 74v14"/>` + tx(x + w / 2, 116, t, 'stor');
+    return `<svg viewBox="0 0 640 210" role="img" aria-label="4 ganger 2,5 pluss 3 ganger 1,2. Gangestykkene regnes først og blir 10 og 3,6. Summen er 13,6.">${tx(180, 48, '4 · 2,5', 'stor')}${tx(320, 48, '+', 'stor')}${tx(460, 48, '3 · 1,2', 'stor')}${k(120, 120, '10')}${tx(320, 116, '+', 'stor')}${k(400, 120, '3,6')}<path class="pil" d="M160 130v12h320v-12M320 142v16"/>${tx(320, 192, '13,6', 'stor')}${tx(20, 76, 'Først', 'aks', 'start')}${tx(20, 146, 'Så', 'aks', 'start')}</svg>`;
+  },
+  grader() {
+    const X = v => 320 + v * 24; let s = '';
+    for (let i = -12; i <= 12; i++) s += `<path class="maal" d="M${X(i)} ${i % 5 ? 112 : 106}v${i % 5 ? 12 : 24}"/>` + (i % 5 ? '' : tx(X(i), 154, String(i).replace('-', '−'), 'mid'));
+    return `<svg viewBox="0 0 640 210" role="img" aria-label="Tallinje fra minus 12 til 12. Avstanden fra minus 9 til 6 er 15."><rect class="flate" x="${X(-9)}" y="96" width="216" height="44"/><rect class="feilf" x="${X(0)}" y="96" width="144" height="44"/><path class="maal" d="M20 118h600"/>${s}<path class="kant" d="M${X(-9)} 60v80M${X(6)} 60v80"/><path class="pilr" d="M${X(-9)} 66h360"/>${tx(X(-1.5), 50, '9 + 6 = 15', 'stor')}${tx(X(-9), 48, '−9', 'aks')}${tx(X(6), 48, '6', 'aks')}${tx(24, 192, 'Negative tall', 'liten', 'start')}${tx(616, 192, 'Positive tall', 'liten', 'end')}</svg>`;
+  },
+  brok() {
+    const rad = (y, n, k) => [...Array(n)].map((_, i) => `<rect class="${i < k ? 'flate' : 'flate2'}" x="${130 + i * 480 / n}" y="${y}" width="${480 / n}" height="56"/><path class="ramme" d="M${130 + i * 480 / n} ${y}h${480 / n}v56h-${480 / n}z"/>`).join(''), b = (y, t, n) => tx(66, y + 22, t, 'stor') + `<path class="ramme" d="M46 ${y + 30}h40"/>` + tx(66, y + 56, n, 'stor');
+    return `<svg viewBox="0 0 640 210" role="img" aria-label="Tre firedeler dekker like mye som seks åttedeler.">${rad(18, 4, 3)}${rad(110, 8, 6)}${b(14, 3, 4)}${b(106, 6, 8)}<path class="kant" d="M490 8v168"/>${tx(370, 200, 'Tre firedeler er like mye som seks åttedeler', 'liten')}</svg>`;
+  },
+  rund() {
+    const X = i => 60 + i * 52; let s = '';
+    for (let i = 0; i <= 10; i++) s += `<path class="maal" d="M${X(i)} ${i % 10 ? 112 : 102}v${i % 10 ? 16 : 36}"/>` + tx(X(i), 162, i % 10 ? i : i ? '17,9' : '17,8', i % 10 ? 'liten' : 'mid');
+    return `<svg viewBox="0 0 640 210" role="img" aria-label="Tallinje fra 17,8 til 17,9. 17,86 ligger nærmest 17,9 og rundes opp."><rect class="flate2" x="${X(0)}" y="94" width="${52 * 4.5}" height="52"/><rect class="flate" x="${X(4.5)}" y="94" width="${52 * 5.5}" height="52"/><path class="maal" d="M${X(0)} 120h520"/>${s}<circle class="aksf" cx="${X(6)}" cy="120" r="9"/>${DEF}<path class="pil" d="M${X(6)} 104V72H${X(10)}v20" marker-end="url(#p1)"/>${tx(X(6), 54, '17,86', 'stor')}${tx(X(2), 196, '0 til 4: rund ned', 'liten')}${tx(X(7.5), 196, '5 til 9: rund opp', 'liten')}</svg>`;
+  },
   trapp() {
     const e = ['m', 'dm', 'cm', 'mm'], w = 130, h = 34; let s = '';
     e.forEach((u, i) => { const x = 60 + i * w, y = 44 + i * h; s += `<path class="flate" d="M${x} ${y}h${w}V200H${x}z"/><path class="kant" d="M${x} ${y}h${w}"/>` + tx(x + w / 2, y + 30, u, 'stor');
@@ -34,7 +52,7 @@ const regelside = d => `
   <p class="ingress">${d.hvorfor}</p>
   <div class="to"><section class="slik"><h3>Slik gjør du</h3><ol>${d.slik.map(s => `<li>${s}</li>`).join('')}</ol></section><figure>${FIG[d.fig]()}</figure></div>
   <section class="regel"><h3>${d.regelnavn}</h3><ul>${d.regel.map(s => `<li>${s}</li>`).join('')}</ul></section>
-  ${d.tab ? `<div class="tab">${KAP.tabeller[d.tab].map(tabell).join('')}</div>` : ''}
+  ${d.tab ? `<div class="tab">${d.tabeller.map(tabell).join('')}</div>` : ''}
   <div class="to eks">${d.eks.map((e, i) => `<section class="eksempel"><h3>Eksempel ${i + 1}</h3><p>${e.o}</p><h4>Løsning</h4>${e.l.map(l => `<p>${l}</p>`).join('')}</section>`).join('')}</div>
   <section class="husk"><h3>Husk</h3><p><s>${d.feil[0]}</s> Dette er feil. ${d.feil[1]}</p></section>`;
 const kanjeg = (d, li) => `<section class="kan"><h3>Dette skal du kunne</h3><ul>${d.kan.map(li).join('')}</ul></section>`;

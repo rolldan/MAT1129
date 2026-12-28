@@ -1,6 +1,19 @@
-// Regner ut alle tallsvar på nytt, uavhengig av kap2.js
-const { KAP } = require('../nettside/kap2.js'); const π = Math.PI;
-const F = {
+// Regner ut alle tallsvar og brøksvar på nytt, uavhengig av kapittelfilene
+const { KAPITLER } = require('./last.js'); const π = Math.PI;
+const F = { 0: {
+'Hva kommer først?':[6+2*5,20-12/4,(6+2)*5,18/3+4],'Desimaltall':[7.4+2.8,15-3.6,2.5*6,8.4/4],'Flytt kommaet':[3.7*10,.45*100,62/10,850/1000],
+'Skruer i esker':[5*24,5*24+17],'Vekta på lasset':[6*3.5,4*2.2,6*3.5+4*2.2],'Potens og brøkstrek':[3**2+4,2*5**2,(12+8)/4,30/(2*5)],'Kalkulatoren':[14+6/2,(14+6)/2],
+'Lønn':[7.5*5,7.5*5*200,7.5*5*200+2*300],'Kapp og svinn':[4*.65+.02,3-(4*.65+.02),(3-(4*.65+.02))*1000],'Ett regnestykke':[(3*48-12)/6],'Trapesformet plate':[(80+50)*40/2,80+50*40/2,2600-1080],
+'Opp og ned':[4-9,-6+10,-3-5,-8+3],'To tegn etter hverandre':[7- -2,5+ -8,-4- -6],'Gange og dele':[3*-5,-4*-6,-20/4,-18/-3],'Kald morgen':[19- -7,-7-5],
+'Avvik fra målet':[49.8-50,50.3-50,50-.05],'Kontoen':[1200-1850,1200-1850+2000],'Kjøling av en aksel':[-38-22,(-38-22)/20],'Rekkefølge med minus':[-2+3*-4,(-2+5)*-4,10-2*-3],
+'Snitt av avvik':[.03-.02-.04+.01-.03,(.03-.02-.04+.01-.03)/5,25+(.03-.02-.04+.01-.03)/5],'Lim i kulda':[4-4*1.5,(4+5)/1.5],
+'Del av et tall':[60/4,40*3/5,90*2/3],'Til desimaltall':[1/2,3/4,1/5,7/10],'Forkort':[4/8,6/9,15/20],'Samme nevner':[1/5+3/5,7/8-2/8,3/7+2/7],'Tanken':[60*3/4,60/4],
+'Ulike nevnere':[1/2+1/4,3/4-1/8,1/3+1/6],'Nøkler i tommer':[3/8*25.4,5/8*25.4],'Gange og dele brøk':[1/2*3/4,2/3*3/5,(1/2)/(1/4)],'Blandede tall':[7/4,1.5,1.25*25.4],'Olje igjen':[4*2/5,1-2/5,4*3/5],
+'To kutt':[3.6*2/3,3.6*2/3*3/4,2/3*3/4],'Hvilket bor er størst?':[3/8-5/16,(3/8-5/16)*25.4],
+'Én desimal':[4.3,12.6,.9,8],'To desimaler':[3.15,25.4,.04],'Hele tall':[49,199,1250],'Bolter på tilbud':[40*12,38*12.5],'Opp eller ned?':[Math.ceil(50/8),Math.floor(6/.7),Math.floor(750/40)],
+'Avrunding av π':[π*80,3*80,π*80-240],'Tre like biter':[10/3,3*3.33,(10-3*3.33)*100],'Liten feil, mange deler':[40*2.46,40*2.5,40*2.5-40*2.46],
+'Holder budsjettet?':[20*90+6*40+5*800,19*88+6*43+4.5*795],'Feil på kalkulatoren':[3*5*8,3.2*4.8*7.8],
+}, 2: {
 'Til millimeter':[4*10,12.5*10,.6*1e3,2.35*1e3],'Til meter':[1850/1e3,75/100,90/1e3],'Masse':[3.5e3,.64,1800],
 'Velg enhet':[],'Tid':[1.5*60,45/60,2.25*60],'Tommer':[16*25.4,25.4/2,508/25.4],'Kapping':[6e3,Math.floor(6000/450),6000-13*450],
 'Sagsnittet teller':[12*453,6000-13*453],'Oljeskift':[(5-4.3)*1e3,Math.floor(208/4.3)],'Eske med bolter':[250*18,(250*18+350)/1e3],
@@ -15,12 +28,15 @@ const F = {
 'Trykkmåler':[.18,5.82,6.18],'To verktøy':[12.47-.01,12.5],'Usikkert areal':[199*99,201*101],
 'Grensemål':[60.3,59.7,.6],'På grensen':[12.6,12.4],'Toleransetabellen':[.2,90.3,249.5],'Ulike avvik':[30.2,29.9,.3],'Toleranse i prosent':[.2,3.8,4.2],
 'Måleserie':[[10.02,9.97,10.06,9.94,10.01].filter(x=>x>=9.95&&x<=10.05).length,10.06-9.94,(10.02+9.97+10.06+9.94+10.01)/5],
-'Aksel i hull':[39.9,39.8,39.9-39.8,40.1-39.6],'Går den alltid inn?':[17.95-17.97,18.05-17.93],'Skiver på rad':[19.5,20.5],'Hull H7 og aksel h6':[20.021,19.987,20.021-19.987]};
-let n=0,feil=0,valg=0,aapen=0,nr=[];
-for (const d of KAP.deler) for (const o of d.oppg) { const t=o.sp.filter(p=>typeof p.a==='number'); valg+=o.sp.filter(p=>p.v).length; aapen+=o.sp.filter(p=>p.aapen).length;
-  for (const p of o.sp) if (p.v && !p.v.includes(p.a)) { feil++; console.log('valg mangler', o.nr) }
-  const f = o.tittel==='Volum' ? (o.nr<213?[2500,.75,.4]:[4,2000,350,1.5]) : F[o.tittel]||[];
-  if (f.length!==t.length) { feil++; console.log('antall', o.nr, o.tittel, f.length, t.length) }
-  t.forEach((p,i)=>{ n++; const s=p.t??Math.max(Math.abs(p.a)*5e-4,1e-9); if (!(Math.abs(f[i]-p.a)<=s+1e-9)) { feil++; console.log('FEIL', o.nr, o.tittel, p.a, f[i]) } }) }
-console.log(KAP.deler.map(d=>`${d.nr} ${d.navn}: ${d.oppg[0].nr}-${d.oppg.at(-1).nr}`).join('\n'));
-console.log({tallsvar:n,valg,aapen,feil});
+'Aksel i hull':[39.9,39.8,39.9-39.8,40.1-39.6],'Går den alltid inn?':[17.95-17.97,18.05-17.93],'Skiver på rad':[19.5,20.5],'Hull H7 og aksel h6':[20.021,19.987,20.021-19.987]} };
+const FLERE = { 'Finn feilen 0.1':[4+6*3], 'Finn feilen 0.2':[-5+12], 'Finn feilen 0.3':[2/3+1/4], 'Volum 2.1':{ 204:[2500,.75,.4], 216:[4,2000,350,1.5] } };
+const sfd = (a, b) => b ? sfd(b, a % b) : a, verdi = s => { const m = s.match(/^(?:(\d+) )?(\d+)\/(\d+)$/); return { v: +(m[1] || 0) + m[2] / m[3], kort: sfd(+m[2], +m[3]) === 1 }; };
+let n=0,brok=0,feil=0,valg=0,aapen=0;
+for (const KAP of KAPITLER) for (const d of KAP.deler) { console.log(`${d.nr} ${d.navn}: ${d.oppg[0].nr}-${d.oppg.at(-1).nr}`);
+  for (const o of d.oppg) { const t=o.sp.filter(p=>typeof p.a==='number'||p.bf); valg+=o.sp.filter(p=>p.v).length; aapen+=o.sp.filter(p=>p.aapen).length;
+    for (const p of o.sp) if (p.v && !p.v.includes(p.a)) { feil++; console.log('valg mangler', o.nr) }
+    const e = FLERE[`${o.tittel} ${d.nr}`], f = Array.isArray(e) ? e : e ? e[o.nr] || [] : F[KAP.nr][o.tittel] || [];
+    if (f.length!==t.length) { feil++; console.log('antall', o.nr, o.tittel, f.length, t.length) }
+    t.forEach((p,i)=>{ if (p.bf) { brok++; const b=verdi(p.a); if (!b.kort || Math.abs(b.v-f[i])>1e-9) { feil++; console.log('FEIL', o.nr, p.a, f[i]) } return }
+      n++; const s=p.t??Math.max(Math.abs(p.a)*5e-4,1e-9); if (!(Math.abs(f[i]-p.a)<=s+1e-9)) { feil++; console.log('FEIL', o.nr, o.tittel, p.a, f[i]) } }) } }
+console.log({tallsvar:n,brok,valg,aapen,feil}); process.exitCode = feil ? 1 : 0;

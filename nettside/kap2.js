@@ -1,13 +1,11 @@
-// Kapittel 2. Alt innhold til boka, regelboka og nettsiden ligger her.
-// Deloppgave: [spørsmål, svar, enhet, løsning, {t: slingring, v: valg, aapen: true}]
-const br = (o, u) => `<span class="br"><span>${o}</span><span>${u}</span></span>`;
-const JN = { v: ['Ja', 'Nei'] };
-const KAP = {
+// Kapittel 2. Alt innholdet til boka og nettsiden ligger her. Forklaring av formatet står i felles.js.
+kapittel({
+  bilde: () => FIG.laere(20),
   nr: 2, navn: 'Måleenheter, måleusikkerhet og toleranser',
   intro: 'På tegningen står det millimeter. Lageret selger i meter, og vekta viser kilo. I dette kapittelet lærer du å bytte mellom enheter, lese enheter som m/min og kg/m³, og avgjøre om en del er god nok til å brukes.',
   maal: ['tolke og bruke sammensatte måleenheter og velge egnet måleenhet', 'gjøre beregninger og vurderinger knyttet til måleusikkerhet og toleranse', 'innhente data fra praksisfeltet og presentere resultatene'],
   deler: [
-  { id: '2-1', nr: '2.1', navn: 'Lengde, masse, volum og tid', rb: 'side 14 og 15',
+  { id: '2-1', kort: 'Enheter', nr: '2.1', navn: 'Lengde, masse, volum og tid', rb: 'side 14 og 15',
     hvorfor: 'En feil enhet kan gjøre en del ti ganger for lang. Derfor er dette det første du sjekker når du leser en tegning.',
     slik: ['Finn enheten du har, og enheten du skal til.', 'Tell trinnene mellom dem i trappa.', 'Gang med 10 for hvert trinn ned til en mindre enhet. Del med 10 for hvert trinn opp til en større enhet.', 'Sjekk svaret. Mindre enhet skal gi større tall.'],
     regelnavn: 'Sammenhenger du bør kunne',
@@ -34,7 +32,7 @@ const KAP = {
       [3, 'Tre emner', 'Tre emner er målt av tre personer: 1,24 m, 1238 mm og 123,6 cm.', [['Hvilket er lengst?', '1,24 m', '', 'I millimeter er de 1240, 1238 og 1236.', { v: ['1,24 m', '1238 mm', '123,6 cm'] }], ['Hvor stor er forskjellen på det lengste og det korteste?', 4, 'mm', '1240 − 1236 = 4'], ['Hva er gjennomsnittet?', 1238, 'mm', '(1240 + 1238 + 1236) : 3 = 1238']]],
       [3, 'Lass på tilhengeren', 'En tilhenger kan lastes med 750 kg. Du skal ha med en verktøykasse på 38 500 g og så mange stålplater som mulig. Hver plate har masse 47 kg.', [['Hva er massen til verktøykassa i kilogram?', 38.5, 'kg', '38 500 : 1000 = 38,5'], ['Hvor mange plater kan du ta med?', 15, 'plater', '750 − 38,5 = 711,5 og 711,5 : 47 ≈ 15,1. Du kan ta 15 plater. Her må du runde ned.'], ['Hva blir massen til hele lasset?', 743.5, 'kg', '15 · 47 + 38,5 = 743,5']]]
     ] },
-  { id: '2-1-areal', nr: '2.1', navn: 'Areal- og volumenheter', rb: 'side 14 og 15',
+  { id: '2-1-areal', tettOppg: true, kort: 'Areal og volum', nr: '2.1', navn: 'Areal- og volumenheter', rb: 'side 14 og 15',
     hvorfor: 'Plater og maling regnes i kvadratmeter, og tanker i liter. Her er hvert trinn større enn 10, og det er lett å bomme.',
     slik: ['Finn hvor mange trinn det er mellom enhetene for lengde.', 'Areal har to retninger. Hvert trinn er 10 · 10 = 100.', 'Volum har tre retninger. Hvert trinn er 10 · 10 · 10 = 1000.', 'Skal du regne ut et areal eller volum? Gjør om lengdene først, så slipper du store omregninger.'],
     regelnavn: 'Areal og volum',
@@ -59,7 +57,7 @@ const KAP = {
       [3, 'Kasser i en container', 'En container er innvendig 5,90 m lang, 2,35 m bred og 2,39 m høy. Den skal fylles med kasser på 600 mm · 400 mm · 400 mm.', [['Finn volumet av containeren. Rund av til én desimal.', 33.1, 'm³', '5,90 · 2,35 · 2,39 ≈ 33,1', { t: 0.06 }], ['Finn volumet av én kasse.', 0.096, 'm³', '0,6 · 0,4 · 0,4 = 0,096', { t: 0.0005 }], ['Du får bare utnyttet 75 % av volumet. Omtrent hvor mange hele kasser blir det?', 258, 'kasser', '33,1 · 0,75 = 24,825 og 24,825 : 0,096 ≈ 258,6. Rund ned til 258.', { t: 0.5 }]]],
       [3, 'Hydraulikksylinder', 'En hydraulikksylinder har innvendig diameter 50 mm. Stempelet går 400 mm. Volumet av en sylinder er V = π · r² · h.', [['Finn volumet i kubikkcentimeter. Rund av til nærmeste hele.', 785, 'cm³', 'r = 2,5 cm og h = 40 cm. V = π · 2,5² · 40 ≈ 785', { t: 0.9 }], ['Hvor mange liter olje er det?', 0.785, 'L', '785 : 1000 = 0,785', { t: 0.006 }], ['Pumpa gir 6 L per minutt. Hvor mange sekunder tar det å fylle sylinderen?', 7.85, 's', '6 L per minutt er 0,1 L per sekund. 0,785 : 0,1 ≈ 7,9', { t: 0.16 }]]]
     ] },
-  { id: '2-2', nr: '2.2', navn: 'Sammensatte måleenheter', rb: 'side 16 og 17',
+  { id: '2-2', kort: 'Sammensatte', nr: '2.2', navn: 'Sammensatte måleenheter', rb: 'side 16 og 17',
     hvorfor: 'Pris per meter, millimeter per minutt og kilo per kubikkmeter er sammensatte enheter. Enheten forteller deg hva du skal regne ut.',
     slik: ['Les skråstreken som «per». 85 kr/m betyr 85 kroner per meter.', 'Bruk enheten som oppskrift. km/h betyr kilometer delt på timer.', 'Sjekk at tallene har de enhetene du trenger, og gjør om hvis ikke.', 'Skriv enhetene i hele utregningen.'],
     regelnavn: 'Fart, massetetthet og akselerasjon',
@@ -85,7 +83,7 @@ const KAP = {
       [3, 'To tilbud', 'Leverandør A selger 12 m rør for 1020 kr. Leverandør B selger 5000 mm av det samme røret for 440 kr.', [['Hva er meterprisen hos A?', 85, 'kr/m', '1020 : 12 = 85'], ['Hva er meterprisen hos B?', 88, 'kr/m', '5000 mm = 5 m og 440 : 5 = 88'], ['Hvor mye sparer du på 30 m hvis du får kjøpe til den laveste meterprisen?', 90, 'kr', '(88 − 85) · 30 = 90']]],
       [3, 'Lekkasje', 'Et hydraulikkanlegg lekker 3 dråper per sekund. Det er omtrent 20 dråper i én milliliter.', [['Hvor mange milliliter lekker ut per minutt?', 9, 'mL/min', '3 · 60 = 180 dråper og 180 : 20 = 9'], ['Hvor mange liter lekker ut på ett døgn? Rund av til hele liter.', 13, 'L', '9 · 60 · 24 = 12 960 mL ≈ 13 L', { t: 0.06 }], ['Nevn to grunner til at lekkasjen må tettes.', null, '', 'For eksempel: Oljesøl gir glatt gulv og fare for fall, det skader miljøet, det koster penger, og pumpa kan gå tom for olje.', { aapen: true }]]]
     ] },
-  { id: '2-3', nr: '2.3', navn: 'Måleusikkerhet', rb: 'side 18',
+  { id: '2-3', kort: 'Usikkerhet', nr: '2.3', navn: 'Måleusikkerhet', rb: 'side 18',
     hvorfor: 'Alle målinger er litt usikre. Hvor usikre de er, kommer an på verktøyet og på den som måler.',
     slik: ['Velg et verktøy som er nøyaktig nok.', 'Skriv målingen med usikkerhet, for eksempel (8,8 ± 0,1) mm.', 'Trekk fra og legg til usikkerheten. Da ser du hvilke verdier målet kan ha.', 'Vil du sammenligne målinger? Regn om usikkerheten til prosent av den målte verdien.'],
     regelnavn: 'Absolutt og relativ usikkerhet',
@@ -106,7 +104,7 @@ const KAP = {
       [3, 'To verktøy', 'Et mikrometer viser (12,47 ± 0,01) mm. Et skyvelære viser (12,4 ± 0,1) mm på den samme delen.', [['Hva er den minste verdien ifølge mikrometeret?', 12.46, 'mm', '12,47 − 0,01 = 12,46', { t: 0.0005 }], ['Hva er den største verdien ifølge skyvelæret?', 12.5, 'mm', '12,4 + 0,1 = 12,5', { t: 0.001 }], ['Motsier målingene hverandre?', 'Nei', '', 'Mikrometeret gir 12,46 til 12,48 mm. Alt dette ligger innenfor skyvelærets 12,3 til 12,5 mm.', JN]]],
       [3, 'Usikkert areal', 'En plate måles til (200 ± 1) mm i lengden og (100 ± 1) mm i bredden.', [['Finn det minste arealet platen kan ha.', 19701, 'mm²', '199 · 99 = 19 701'], ['Finn det største arealet platen kan ha.', 20301, 'mm²', '201 · 101 = 20 301'], ['Hvilket mål har størst relativ usikkerhet?', 'bredden', '', 'Bredden: 1 : 100 = 1 %. Lengden: 1 : 200 = 0,5 %.', { v: ['lengden', 'bredden'] }]]]
     ] },
-  { id: '2-4', nr: '2.4', navn: 'Toleranser', rb: 'side 19 til 21',
+  { id: '2-4', kort: 'Toleranser', nr: '2.4', navn: 'Toleranser', rb: 'side 19 til 21',
     hvorfor: 'Ingen kan lage en aksel som er nøyaktig 20 mm. Tegningen sier derfor hvor mye målet får lov til å avvike. Det kalles toleranse.',
     slik: ['Finn basismålet og toleransen på tegningen. Mangler toleransen, bruker du tabellen for generelle toleranser.', 'Legg til øvre avvik. Da får du øvre grensemål.', 'Trekk fra nedre avvik. Da får du nedre grensemål.', 'Er målingen mellom grensene, eller nøyaktig på en av dem? Da er delen godkjent.'],
     regelnavn: 'Grensemål og klaring',
@@ -137,16 +135,8 @@ const KAP = {
       { navn: 'Generelle toleranser i mm (ISO 2768)', topp: ['Basismål', 'Fin', 'Middels', 'Grov'], rader: [['over 6 til 30', '± 0,1', '± 0,2', '± 0,5'], ['over 30 til 120', '± 0,15', '± 0,3', '± 0,8'], ['over 120 til 400', '± 0,2', '± 0,5', '± 1,2']] },
       { navn: 'Hull og aksel, avvik i µm (ISO 286)', topp: ['Basismål', 'H7 hull', 'h6 aksel'], rader: [['over 10 til 18', '+18 / 0', '0 / −11'], ['over 18 til 30', '+21 / 0', '0 / −13'], ['over 30 til 50', '+25 / 0', '0 / −16']] }]
   },
-  oppdrag: { navn: 'Verkstedoppdrag: Er delene gode nok?',
+  oppdrag: { type: 'maaling', kort: 'mål ti deler', navn: 'Verkstedoppdrag: Er delene gode nok?',
     intro: 'Finn ti deler som skal være like, for eksempel bolter, pinner eller biter klassen har kappet. Dere trenger et skyvelære.',
     steg: ['Bli enige om hvilket mål dere skal kontrollere. Skriv ned basismålet og toleransen.', 'Mål alle ti delene, og skriv målingene i tabellen.', 'Finn største måling, minste måling og gjennomsnittet.', 'Tell opp hvor mange deler som er godkjent. Regn det om til prosent.', 'Tegn målingene på en tallinje, og marker øvre og nedre grensemål.', 'Skriv tre setninger til en kunde: Hva målte dere, hva fant dere, og kan delene brukes?'],
     snakk: ['La en annen i gruppa måle de samme delene. Får dere like svar?', 'Hva kan være grunnen hvis målene spriker?'] }
-};
-// Hardt mellomrom mellom tall og enhet, så de aldri havner på hver sin linje
-const fast = x => typeof x === 'string' ? x.replace(/(\d) (?=(?:[mcdk]?m[²³]?|[kmµ]?g|tonn|[mcd]?L|kr|min|s|bar|timer|tommer|%|µm)(?![a-zæøå]))/g, '$1\u00a0') : Array.isArray(x) ? x.map(fast) : x && typeof x === 'object' ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, k === 'id' ? v : fast(v)])) : x;
-Object.assign(KAP, fast(KAP));
-let n = 200; KAP.deler.forEach(d => d.oppg = d.oppg.map(([nivaa, tittel, tekst, sp]) => ({ nr: ++n, nivaa, tittel, tekst, sp: sp.map(([q, a, u, l, o]) => ({ q, a, u, l, ...o })) })));
-const NIVAA = ['', 'Start', 'Videre', 'Utfordring'];
-const komma = x => { const [h, d] = String(Math.abs(x)).split('.'); return (x < 0 ? '−' : '') + (h.length > 4 ? h.replace(/\B(?=(\d{3})+$)/g, '\u00a0') : h) + (d ? ',' + d : ''); };
-const fasit = p => p.aapen ? p.l : typeof p.a === 'number' ? komma(p.a) + (p.u ? (p.u === '%' ? '\u00a0%' : '\u00a0' + p.u) : '') : p.a;
-if (typeof module !== 'undefined') module.exports = { KAP, NIVAA, fasit, komma };
+});
