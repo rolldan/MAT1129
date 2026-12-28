@@ -39,7 +39,16 @@ const F = { 0: {
 'Trykkmåler':[.18,5.82,6.18],'To verktøy':[12.47-.01,12.5],'Usikkert areal':[199*99,201*101],
 'Grensemål':[60.3,59.7,.6],'På grensen':[12.6,12.4],'Toleransetabellen':[.2,90.3,249.5],'Ulike avvik':[30.2,29.9,.3],'Toleranse i prosent':[.2,3.8,4.2],
 'Måleserie':[[10.02,9.97,10.06,9.94,10.01].filter(x=>x>=9.95&&x<=10.05).length,10.06-9.94,(10.02+9.97+10.06+9.94+10.01)/5],
-'Aksel i hull':[39.9,39.8,39.9-39.8,40.1-39.6],'Går den alltid inn?':[17.95-17.97,18.05-17.93],'Skiver på rad':[19.5,20.5],'Hull H7 og aksel h6':[20.021,19.987,20.021-19.987]} };
+'Aksel i hull':[39.9,39.8,39.9-39.8,40.1-39.6],'Går den alltid inn?':[17.95-17.97,18.05-17.93],'Skiver på rad':[19.5,20.5],'Hull H7 og aksel h6':[20.021,19.987,20.021-19.987],
+}, 3: {
+'Rundt platen':[260,180,120],'Radius og diameter':[18,25],'Teip rundt et rør':[π*60,5*π*60],'Rammer':[4,12,2],'Halvsirkel':[π*5,π*5+10],'Ukjent rør':[440/π],'Plate med runde hjørner':[2*160+2*60,2*π*20,440+40*π],
+'Enkle flater':[60*40,80*50/2,360],'Runde skiver':[25*π,16*π],'Beslag':[160,160*50/2],'Plate med fire hull':[6e4,100*π,6e4-400*π],'L-formet plate':[4e3,120*80-4e3],'Skive med hull':[30,π*(900-100)],'Runde emner av en plate':[Math.floor(2500/400)*Math.floor(1250/400),18*π*.04,(2.5*1.25-18*π*.04)/3.125*100],'Dobbel diameter':[(20/10)**2],
+'Finn hypotenusen':[Math.hypot(3,4),Math.hypot(6,8),Math.hypot(5,12)],'Finn kateten':[Math.sqrt(100-36),Math.sqrt(289-64)],'Stigen':[Math.sqrt(25-1.4**2)],'Diagonal i en plate':[Math.hypot(2.4,1),Math.hypot(2.4,1)*1e3],'Avstand mellom hull':[Math.hypot(45,60)],'Kontroll av en ramme':[Math.hypot(800,600)],'Firkant av rundstål':[30*Math.SQRT2,50/Math.SQRT2],
+'Den tredje vinkelen':[70,55],'Vinkelsummer':[180,360,540],'Rett linje og firkant':[55,360-270],'Like vinkler':[180-360/5,180-360/6,180-360/8],'Hull i en flens':[60,45,72],'Skjøt i hjørnet':[45,60],'Taket':[180-70,45],'Hvor mange kanter?':[30,360/30],
+'Boks':[1e3,1],'Terning':[64,96],'Sylinder':[90*π],'Stålkloss':[100,780],'Aksel':[200*π,200*π*7.8/1e3],'Overflate av en kasse':[2*(1500+1000+600),.62],'Aluminiumsrør':[π*100*(2.5**2-4),π*225*2.7/1e3],'Trakt og braketter':[π*15**2*30/3/1e3,8*4*.8*7.8*50/1e3],
+'Fra tegning til virkelighet':[120,2],'Fra virkelighet til tegning':[8,80],'Forstørret tegning':[20,7],'Velg målestokk':[450,180],'Formlike trekanter':[3,15],'Høyden på masta':[12/1.6,2*12/1.6],'Tre ganger så stor':[9,27],'Plantegning':[1200/50,6*2500/1e4],
+'Les koden':[225,45,17],'Felg i millimeter':[381,406.4,457.2],'Sidehøyde':[100,111],'Hele hjulet':[185*.65,381+2*185*.65,π*(381+2*185*.65)],'Runder på veien':[500,5e3],'Alder og last':[14,2025,2460],'Bytte dimensjon':[16*25.4+2*205*.55,(634.5-(16*25.4+2*205*.55))/634.5*100],'Fart og runder':[19,68.4]
+} };
 const FLERE = { 'Finn feilen 1.1':[10/5], 'Finn feilen 1.2':[300*.05], 'Finn feilen 0.1':[4+6*3], 'Finn feilen 0.2':[-5+12], 'Finn feilen 0.3':[2/3+1/4], 'Volum 2.1':{ 204:[2500,.75,.4], 216:[4,2000,350,1.5] } };
 const sfd = (a, b) => b ? sfd(b, a % b) : a, verdi = s => { const m = s.match(/^(?:(\d+) )?(\d+)\/(\d+)$/); return { v: +(m[1] || 0) + m[2] / m[3], kort: sfd(+m[2], +m[3]) === 1 }; };
 let n=0,brok=0,feil=0,valg=0,aapen=0;

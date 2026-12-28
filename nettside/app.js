@@ -41,7 +41,7 @@ function delspm(o, p, i) {
     : `<input type="text" inputmode="${p.bf || p.a < 0 ? 'text' : 'decimal'}" autocomplete="off" id="${id}" value="${trygg(m.s)}"><span>${p.u}</span>`;
   return `<div class="sp" data-o="${o.nr}" data-i="${i}"><label for="${id}">${q}</label><div class="rad">${felt}${p.aapen ? '' : '<button class="kn" type="button" data-k="sjekk">Sjekk</button>'}<button class="kn lys" type="button" data-k="vis" aria-expanded="false">Vis løsning</button></div><p class="svar ${m.ok ? 'j' : ''}" role="status">${m.ok ? 'Riktig.' : ''}</p><div class="los" hidden>${p.aapen ? '' : `<b>${fasit(p)}</b><br>`}${p.l}</div></div>`;
 }
-const oppgaver = (d, n) => d.oppg.filter(o => o.nivaa === n).map(o => `<article class="oppg"><div><h3><b>${o.nr}</b>${o.tittel}</h3><p>${o.tekst}</p></div><div>${o.sp.map((p, i) => delspm(o, p, i)).join('')}</div></article>`).join('');
+const oppgaver = (d, n) => d.oppg.filter(o => o.nivaa === n).map(o => `<article class="oppg"><div><h3><b>${o.nr}</b>${o.tittel}</h3><p>${o.tekst}</p>${o.fig ? `<figure>${o.fig()}</figure>` : ''}</div><div>${o.sp.map((p, i) => delspm(o, p, i)).join('')}</div></article>`).join('');
 
 const rad = (href, nr, navn, k, n, tekst) => `<a href="#${href}"><span class="nr">${nr}</span><span>${navn}</span><span${n ? ` class="bar"><i style="width:${k / n * 100}%"></i` : ""}></span><small>${tekst || `${k} av ${n} riktig`}</small></a>`;
 const sum = (k, f) => k.deler.reduce((s, d) => s + f(d), 0);
@@ -70,7 +70,7 @@ function delside(d) {
 }
 
 // Rammen rundt oppdraget er lik i alle kapitler. Det elevene fyller inn, avhenger av typen.
-function oppdrag() { ({ maaling, handel, blanding })[KAP.oppdrag.type](KAP.oppdrag); }
+function oppdrag() { ({ maaling, handel, blanding, skjema })[KAP.oppdrag.type](KAP.oppdrag); }
 
 function handel(O) {
   const felt = [['v', 'Vare', 'text'], ['a', 'Antall', 'decimal'], ['p', 'Pris (kr)', 'decimal'], ['s', 'Overslag (kr)', 'decimal']], id = (f, i) => `h${f}${i}`;
@@ -98,6 +98,19 @@ function blanding(O) {
     if (!r.length) { $('#res').innerHTML = '<p class="svar n">Fyll inn forholdet, mengden og svaret deres for minst én blanding.</p>'; return; }
     const liter = x => komma(Number(x.toFixed(3))) + ' L';
     $('#res').innerHTML = r.map(x => { const a = x.m * x.s / (x.s + x.v), ok = Math.abs(x.l - a) <= a * .02; return `<p class="svar ${ok ? 'j' : 'n'}">${trygg(x.navn)}: ${ok ? `Riktig. ${liter(a)} stoff og ${liter(x.m - a)} vann eller annet.` : Math.abs(x.l - x.m * x.s / x.v) <= a * .02 ? 'Ikke ennå. Husk å telle med alle delene når du finner én del.' : 'Ikke ennå. Finn først hvor mange deler det er til sammen.'}</p>`; }).join('');
+  };
+}
+
+// Et skjema med noen felt per rad. O.regn får én rad og gir en setning, eller null hvis noe mangler.
+function skjema(O) {
+  const id = (f, i) => `x${KAP.nr}${f}${i}`, rader = [...Array(O.antall)].map((_, i) => i + 1);
+  $('#side').innerHTML = `<div class="bred"><div class="tittel"><h1>${O.navn}</h1></div><p class="ingress">${O.intro}</p><section class="slik"><h3>Slik gjør dere</h3><ol>${O.steg.map(s => `<li>${s}</li>`).join('')}</ol></section>
+    <div class="handel" style="--felt:${O.felt.length}">${rader.map(i => `<fieldset><legend>${O.rad} ${i}</legend>${O.felt.map(([f, n, m]) => `<label for="${id(f, i)}">${n}<input type="text" inputmode="${m}" autocomplete="off" id="${id(f, i)}" value="${trygg(L[id(f, i)])}"></label>`).join('')}</fieldset>`).join('')}</div>
+    <p>Regn ut selv først. Trykk på knappen når dere vil sjekke.</p><p style="margin-top:12px"><button class="kn" id="regn" type="button">Vis resultatet</button></p><div id="res" role="status"></div>
+    <section class="husk" style="margin-top:24px"><h3>Snakk sammen</h3>${O.snakk.map(s => `<p>${s}</p>`).join('')}</section><div class="neste"><a class="kn lys" href="#kap-${KAP.nr}">Til kapittel ${KAP.nr}</a></div></div>`;
+  $('#regn').onclick = () => {
+    const svar = rader.map(i => { const x = Object.fromEntries(O.felt.map(([f, , m]) => [f, m === 'text' ? L[id(f, i)] : tall(L[id(f, i)] ?? '')])), t = O.regn(x); return t && `<p class="svar"><b>${trygg(x.a || `${O.rad} ${i}`)}:</b> ${t}</p>`; }).filter(Boolean);
+    $('#res').innerHTML = svar.join('') || '<p class="svar n">Fyll ut alle feltene i minst én rad.</p>';
   };
 }
 
@@ -129,7 +142,7 @@ const spm = el => { const s = el.closest('.sp'), o = KAP.deler.flatMap(d => d.op
 function sjekk(el) { const [s, p] = spm(el), f = s.querySelector('input,select'), ut = s.querySelector('.svar'); if (!f.value.trim()) { ut.className = 'svar n'; ut.textContent = 'Skriv et svar først.'; return; } const [ok, t] = vurder(p, f.value); ut.className = 'svar ' + (ok ? 'j' : 'n'); ut.textContent = t; if (ok !== null) { L[f.id] = { s: f.value, ok: !!ok }; lagre(); } }
 $('#side').addEventListener('click', e => { const k = e.target.dataset?.k; if (k === 'sjekk') sjekk(e.target); if (k === 'vis') { const b = e.target.closest('.sp').querySelector('.los'); b.hidden = !b.hidden; e.target.textContent = b.hidden ? 'Vis løsning' : 'Skjul løsning'; e.target.setAttribute('aria-expanded', !b.hidden); } });
 $('#side').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('.sp input')) sjekk(e.target); });
-$('#side').addEventListener('input', e => { const f = e.target; if (f.type === 'checkbox') L[f.id] = f.checked; else if (/^o\d/.test(f.id)) { L[f.id] = { s: f.value, ok: false }; const u = f.closest('.sp').querySelector('.svar'); u.textContent = ''; } else if (/^(m\d|basis|tol|[hb][vapsnml]\d)$/.test(f.id)) L[f.id] = f.value; else return; lagre(); });
+$('#side').addEventListener('input', e => { const f = e.target; if (f.type === 'checkbox') L[f.id] = f.checked; else if (/^o\d/.test(f.id)) { L[f.id] = { s: f.value, ok: false }; const u = f.closest('.sp').querySelector('.svar'); u.textContent = ''; } else if (/^(m\d|basis|tol|[hb][vapsnml]\d|x\d[a-z]\d+)$/.test(f.id)) L[f.id] = f.value; else return; lagre(); });
 let klar = 0; $('#nullstill').onclick = e => { if (!klar) { klar = 1; e.target.textContent = 'Trykk en gang til for å slette alt'; setTimeout(() => { klar = 0; e.target.textContent = 'Slett svarene mine'; }, 4000); return; } L = {}; lagre(); klar = 0; e.target.textContent = 'Svarene er slettet'; rute(); };
 addEventListener('hashchange', rute); rute();
 }
