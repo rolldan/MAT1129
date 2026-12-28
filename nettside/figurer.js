@@ -1,6 +1,32 @@
 // Figurer og regelsider. Brukes både av nettsiden og av trykkutgaven.
 const tx = (x, y, t, k = '', a = 'middle') => `<text x="${x}" y="${y}" class="${k}" text-anchor="${a}">${t}</text>`;
 const FIG = {
+  vekt() {
+    const b = (x, y, t, k, w = 44) => `<rect class="${k}" x="${x}" y="${y}" width="${w}" height="34"/><rect class="ramme" x="${x}" y="${y}" width="${w}" height="34"/>` + tx(x + w / 2, y + 24, t, k === 'aksf' ? 'mid hvit' : 'mid');
+    return `<svg viewBox="0 0 640 210" role="img" aria-label="Vekt i balanse. På venstre side ligger to x og tallet 5. På høyre side ligger 11. Begge sider er like."><path class="kant" d="M100 122h440M320 122v60M270 182h100"/>${b(130, 88, 'x', 'aksf')}${b(178, 88, 'x', 'aksf')}${b(226, 88, '5', 'flate')}${b(400, 88, '11', 'flate', 100)}${tx(320, 34, '2x + 5 = 11', 'stor')}${tx(320, 64, 'Ta bort 5 på begge sider: 2x = 6, så x = 3', 'liten')}${tx(320, 80, '', 'liten')}</svg>`;
+  },
+  snu() {
+    const b = (x, o) => `<rect class="flate" x="${x}" y="60" width="160" height="72"/><rect class="ramme" x="${x}" y="60" width="160" height="72"/>` + o;
+    const f = (x, l, o, u) => tx(x + 52, 104, l, 'stor') + tx(x + 112, 88, o, 'stor') + `<path class="ramme" d="M${x + 92} 97h40"/>` + tx(x + 112, 122, u, 'stor');
+    return `<svg viewBox="0 0 640 210" role="img" aria-label="Formelen s er lik v ganger t. Del med t: v er lik s delt på t. Del med v: t er lik s delt på v.">${DEF}${b(240, tx(320, 106, 's = v · t', 'stor'))}${b(20, f(20, 'v =', 's', 't'))}${b(460, f(460, 't =', 's', 'v'))}<path class="pil" d="M234 96h-44" marker-end="url(#p1)"/><path class="pil" d="M406 96h44" marker-end="url(#p1)"/>${tx(212, 50, 'del med t', 'aks')}${tx(430, 50, 'del med v', 'aks')}${tx(320, 176, 'Gjør det samme på begge sider', 'liten')}</svg>`;
+  },
+  bremse() {
+    const r = (y, v, s) => tx(110, y + 26, v + ' km/h', 'mid', 'end') + `<rect class="flate" x="130" y="${y}" width="${s * 8}" height="38"/><path class="kant" d="M130 ${y}v38"/>` + tx(130 + s * 8 + 10, y + 26, s + ' m', 'mid', 'start');
+    return `<svg viewBox="0 0 640 210" role="img" aria-label="Bremselengde på tørr vei: 40 kilometer i timen gir 8 meter, 60 gir 18 meter, 80 gir 32 meter og 100 gir 50 meter.">${tx(130, 22, 'Bremselengde på tørr vei', 'liten', 'start')}${r(34, 40, 8)}${r(78, 60, 18)}${r(122, 80, 32)}${r(166, 100, 50)}</svg>`;
+  },
+  konus() {
+    return `<svg viewBox="0 0 640 210" role="img" aria-label="Konus med stor diameter D, liten diameter d, lengde L og innstillingsvinkel alfa."><rect class="flate3" x="70" y="30" width="70" height="120"/><path class="flate" d="M140 40L460 62v56L140 140z"/><path class="ramme" d="M70 30h70v120h-70zM140 40L460 62v56L140 140z"/><path class="tynn" d="M50 90h470"/><path class="maal" stroke-dasharray="10 5" d="M50 90h470"/><path class="pil" d="M172 43v94M440 61v58"/><path class="pilr" d="M140 172h320"/><path class="maal" d="M140 150v30M460 126v54M140 40h330"/>${tx(186, 82, 'D', 'mid', 'start')}${tx(430, 84, 'd', 'mid', 'end')}${tx(300, 198, 'L', 'mid')}${tx(478, 56, 'α', 'mid', 'start')}</svg>`;
+  },
+  dreie() {
+    return `<svg viewBox="0 0 640 210" role="img" aria-label="Et rundt emne med diameter d roterer med n omdreininger per minutt mot et skjær. Skjærehastigheten er farten i ytterkanten.">${DEF}<circle class="flate" cx="250" cy="105" r="78"/><circle class="ramme" cx="250" cy="105" r="78"/><circle class="aksf" cx="250" cy="105" r="5"/><path class="pilr" d="M172 105h156"/>${tx(222, 96, 'd', 'mid')}<path class="pil" d="M205 60A64 64 0 0 1 298 63" marker-end="url(#p1)"/>${tx(250, 74, 'n', 'mid')}<path class="flate3" d="M328 105l26 -12h110v40H344z"/><path class="ramme" d="M328 105l26 -12h110v40H344z"/>${tx(410, 119, 'skjær', 'liten')}<path class="pil" d="M334 86V26" marker-end="url(#p1)" transform="rotate(180 334 56)"/>${tx(348, 48, 'vc, farten i ytterkanten', 'aks', 'start')}</svg>`;
+  },
+  jekk() {
+    return `<svg viewBox="0 0 640 210" role="img" aria-label="Hydraulisk jekk. En liten kraft på det lille stempelet gir samme trykk under det store stempelet og en stor kraft opp.">${DEF}<path class="flate" d="M150 84h50v66h180v-66h150v110H150z"/><path class="ramme" d="M150 50v144h380V50M200 50v100h180V50"/><rect class="flate3" x="150" y="70" width="50" height="14"/><rect class="ramme" x="150" y="70" width="50" height="14"/><rect class="flate3" x="380" y="70" width="150" height="14"/><rect class="ramme" x="380" y="70" width="150" height="14"/><path class="pil" d="M175 16v44" marker-end="url(#p1)"/><path class="pil" d="M455 62V14" marker-end="url(#p1)"/>${tx(188, 34, '300 N', 'mid', 'start')}${tx(470, 38, '6000 N', 'mid', 'start')}${tx(175, 122, '5 cm²', 'liten')}${tx(455, 122, '100 cm²', 'liten')}${tx(290, 178, 'samme trykk overalt', 'liten')}</svg>`;
+  },
+  gir() {
+    const h = (cx, cy, r, z, k, o = 0) => { let d = ''; for (let i = 0; i < z; i++) { const a = (i + o) / z * 2 * Math.PI, s = 2 * Math.PI / z, q = (R, v) => `${(cx + R * Math.cos(a + v * s)).toFixed(1)} ${(cy + R * Math.sin(a + v * s)).toFixed(1)}`; d += `${i ? 'L' : 'M'}${q(r - 7, -.3)}L${q(r + 6, -.16)}L${q(r + 6, .16)}L${q(r - 7, .3)}`; } return `<path class="${k}" d="${d}z"/><path class="ramme" d="${d}z"/><circle class="aksf" cx="${cx}" cy="${cy}" r="6"/>`; };
+    return `<svg viewBox="0 0 640 210" role="img" aria-label="Et lite tannhjul med 12 tenner driver et stort tannhjul med 24 tenner. Det store går halvparten så fort.">${h(180, 105, 45, 12, 'flate2')}${h(315, 105, 90, 24, 'flate', .5)}${tx(180, 40, 'z₁ = 12', 'mid')}${tx(180, 134, 'n₁', 'mid')}${tx(315, 78, 'z₂ = 24', 'mid')}${tx(315, 140, 'n₂', 'mid')}${tx(432, 82, 'n₁ · z₁ = n₂ · z₂', 'mid', 'start')}${tx(432, 116, 'Dobbelt så mange tenner', 'liten', 'start')}${tx(432, 138, 'gir halvt turtall', 'liten', 'start')}</svg>`;
+  },
   brakett() {
     return `<svg viewBox="0 0 640 210" role="img" aria-label="Plate på 120 millimeter ganger 80 millimeter med et rundt hull på 40 millimeter."><rect class="flate" x="200" y="20" width="210" height="140"/><circle class="hvitf" cx="305" cy="90" r="35"/><path class="ramme" d="M200 20h210v140h-210z"/><circle class="ramme" cx="305" cy="90" r="35"/><path class="tynn" d="M255 90h100M305 40v100"/><path class="pilr" d="M200 180h210M430 20v140M282 117L328 63"/><path class="maal" d="M200 172v16M410 172v16M422 20h16M422 160h16"/>${tx(305, 204, '120 mm', 'mid')}${tx(450, 97, '80 mm', 'mid', 'start')}${tx(334, 56, 'Ø 40', 'aks', 'start')}</svg>`;
   },
