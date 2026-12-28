@@ -14,6 +14,21 @@ const FIG = {
     const rad = (y, n, k) => [...Array(n)].map((_, i) => `<rect class="${i < k ? 'flate' : 'flate2'}" x="${130 + i * 480 / n}" y="${y}" width="${480 / n}" height="56"/><path class="ramme" d="M${130 + i * 480 / n} ${y}h${480 / n}v56h-${480 / n}z"/>`).join(''), b = (y, t, n) => tx(66, y + 22, t, 'stor') + `<path class="ramme" d="M46 ${y + 30}h40"/>` + tx(66, y + 56, n, 'stor');
     return `<svg viewBox="0 0 640 210" role="img" aria-label="Tre firedeler dekker like mye som seks åttedeler.">${rad(18, 4, 3)}${rad(110, 8, 6)}${b(14, 3, 4)}${b(106, 6, 8)}<path class="kant" d="M490 8v168"/>${tx(370, 200, 'Tre firedeler er like mye som seks åttedeler', 'liten')}</svg>`;
   },
+  blanding() {
+    let s = ''; for (let i = 0; i < 4; i++) { const x = 60 + i * 130; s += `<rect class="${i ? 'flate' : 'aksf'}" x="${x}" y="56" width="130" height="64"/><path class="ramme" d="M${x} 56h130v64h-130z"/>` + tx(x + 65, 96, '2 L', i ? 'mid' : 'mid hvit'); }
+    return `<svg viewBox="0 0 640 210" role="img" aria-label="Åtte liter delt i fire like deler på 2 liter. Én del er konsentrat, og tre deler er vann.">${s}${tx(125, 40, '1 del konsentrat', 'liten')}${tx(385, 40, '3 deler vann', 'liten')}<path class="maal" d="M60 136v14M580 136v14M60 143h520"/>${tx(320, 176, '4 deler = 8 L', 'mid')}</svg>`;
+  },
+  veien() {
+    const b = (x, o, u) => `<rect class="flate" x="${x}" y="66" width="140" height="84"/><rect class="ramme" x="${x}" y="66" width="140" height="84"/>` + tx(x + 70, 100, o, 'stor') + tx(x + 70, 134, u, 'mid'), p = (x, t) => `<path class="pil" d="M${x} 108h74" marker-end="url(#p1)"/>` + tx(x + 37, 92, t, 'aks');
+    return `<svg viewBox="0 0 640 210" role="img" aria-label="5 meter koster 140 kroner. Del på 5: 1 meter koster 28 kroner. Gang med 8: 8 meter koster 224 kroner.">${DEF}${b(20, '5 m', '140 kr')}${p(168, ': 5')}${b(250, '1 m', '28 kr')}${p(398, '· 8')}${b(480, '8 m', '224 kr')}${tx(320, 186, 'Finn 1 først', 'liten')}</svg>`;
+  },
+  prosent() {
+    const X = p => 50 + p * 5.4; let s = ''; for (const p of [0, 25, 50, 75, 100]) s += `<path class="maal" d="M${X(p)} 60v78"/>` + tx(X(p), 48, p + ' %', 'liten') + tx(X(p), 164, p * 8 + ' kr', 'liten');
+    return `<svg viewBox="0 0 640 210" role="img" aria-label="800 kroner er 100 prosent. 25 prosent av 800 kroner er 200 kroner."><rect class="flate2" x="50" y="70" width="540" height="58"/><rect class="aksf" x="50" y="70" width="135" height="58"/>${s}${tx(117, 106, '200 kr', 'mid hvit')}${tx(320, 198, '25 % av 800 kr = 0,25 · 800 kr = 200 kr', 'mid')}</svg>`;
+  },
+  endring() {
+    return `<svg viewBox="0 0 640 210" role="img" aria-label="800 kroner minus 25 prosent er 600 kroner. Vekstfaktoren er 0,75."><rect class="flate" x="130" y="30" width="440" height="48"/>${tx(350, 62, '800 kr = 100 %', 'mid')}<rect class="flate" x="130" y="100" width="330" height="48"/><rect class="feilf" x="460" y="100" width="110" height="48"/><path class="ramme" d="M130 100h440v48h-440zM460 100v48M130 30h440v48h-440z"/>${tx(295, 132, '600 kr = 75 %', 'mid')}${tx(515, 132, '−25 %', 'mid')}${tx(116, 62, 'Før', 'aks', 'end')}${tx(116, 132, 'Etter', 'aks', 'end')}${tx(350, 188, '800 kr · 0,75 = 600 kr', 'mid')}</svg>`;
+  },
   rund() {
     const X = i => 60 + i * 52; let s = '';
     for (let i = 0; i <= 10; i++) s += `<path class="maal" d="M${X(i)} ${i % 10 ? 112 : 102}v${i % 10 ? 16 : 36}"/>` + tx(X(i), 162, i % 10 ? i : i ? '17,9' : '17,8', i % 10 ? 'liten' : 'mid');

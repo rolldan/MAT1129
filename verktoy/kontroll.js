@@ -13,6 +13,17 @@ const F = { 0: {
 'Én desimal':[4.3,12.6,.9,8],'To desimaler':[3.15,25.4,.04],'Hele tall':[49,199,1250],'Bolter på tilbud':[40*12,38*12.5],'Opp eller ned?':[Math.ceil(50/8),Math.floor(6/.7),Math.floor(750/40)],
 'Avrunding av π':[π*80,3*80,π*80-240],'Tre like biter':[10/3,3*3.33,(10-3*3.33)*100],'Liten feil, mange deler':[40*2.46,40*2.5,40*2.5-40*2.46],
 'Holder budsjettet?':[20*90+6*40+5*800,19*88+6*43+4.5*795],'Feil på kalkulatoren':[3*5*8,3.2*4.8*7.8],
+}, 1: {
+'Hvor mange deler?':[1+4,2+3,1+2+3],'Maling og herder':[10/5,10*4/5,10/5],'Du har konsentratet':[2*3,2*4],'Bolter og muttere':[40*30/20],'Avfetting':[5000/10,5*9/10],'Totaktsolje':[4000/50,100*50/1e3],
+'Betong':[240/6,240*2/6,240*3/6],'Messing':[250*.6,250*.4],'Tannhjul':[2*45/15],'For lite herder':[400*2/5,140*5/2,140*7/2],'Sterkere blanding':[12/6,12*5/6,10/4-2],
+'Pris per enhet':[150/6,360/4,240/20],'Finn én først':[60/5,60/5*8],'Målestokk 1 : 10':[70,25],'Hvilket tilbud?':[210/6,320/10],'Tid per del':[42/3,42/3*10,Math.floor(7*60/14)],'Diesel':[45/600*100,45/600*240],
+'Brakett på tegning':[64*5,28*5,15/5],'Finn målestokken':[900/(1500/75)],'Flere hender':[4*6,4*6/3],'Areal i målestokk':[40*30,4*3,1200/12],
+'Som desimaltall':[.25,.07,.125,1.5],'Prosent i hodet':[450*.1,36*.5,80*.25,700*.01],'Hvor mange prosent?':[20/50*100,9/36*100,3/60*100],'Drill på salg':[900*.2,900*.8],'Promille':[5/1e3,2000*5/1e3,20/1e3*100],
+'Kontroll av deler':[6/240*100],'Merking av bolter':[500*.6,1200*.9],'Rustfritt stål':[25*.18,25*.08,100-26,25*.74],'Fall på rør':[6000*20/1e3,45/3000*1e3],'Svinn på stang':[60*.08,60*.92],'Finn helheten':[60/.3,12/.05],
+'Lønnsslipp':[24000*.17,24000*.83,2988/(24000*.83)*100],'Kjøp nok':[92,46/.92],'Frostvæske':[3,5,5/12*100],
+'Finn vekstfaktoren':[1.2,1.04,.85,.975],'Les vekstfaktoren':[30,7,40],'Ny pris':[400*1.1,250*.8,1200*1.25],'Endring i prosent':[10/50*100,10/200*100,-20/80*100],'Med og uten mva.':[480*1.25,1500/1.25,1500-1500/1.25],
+'Slitt kappeskive':[125-110,15/125*100],'Pris på rør':[9/60*100,69*.9],'Prosent og prosentpoeng':[90-80,10/80*100],'Før rabatten':[840/.7,840/.7-840],'Timelønn':[180*1.05,180*1.05*1.03],
+'Opp og ned':[1.2*.8,2500*1.2*.8,(1-1.2*.8)*100],'Verditap på maskin':[200000*.85,200000*.85**3,Math.ceil(Math.log(.5)/Math.log(.85))],'Rabatt på rabatt':[.6*.9,(1-.6*.9)*100],'Like stor økning':[60500/50000,Math.sqrt(60500/50000),(Math.sqrt(60500/50000)-1)*100],
 }, 2: {
 'Til millimeter':[4*10,12.5*10,.6*1e3,2.35*1e3],'Til meter':[1850/1e3,75/100,90/1e3],'Masse':[3.5e3,.64,1800],
 'Velg enhet':[],'Tid':[1.5*60,45/60,2.25*60],'Tommer':[16*25.4,25.4/2,508/25.4],'Kapping':[6e3,Math.floor(6000/450),6000-13*450],
@@ -29,13 +40,13 @@ const F = { 0: {
 'Grensemål':[60.3,59.7,.6],'På grensen':[12.6,12.4],'Toleransetabellen':[.2,90.3,249.5],'Ulike avvik':[30.2,29.9,.3],'Toleranse i prosent':[.2,3.8,4.2],
 'Måleserie':[[10.02,9.97,10.06,9.94,10.01].filter(x=>x>=9.95&&x<=10.05).length,10.06-9.94,(10.02+9.97+10.06+9.94+10.01)/5],
 'Aksel i hull':[39.9,39.8,39.9-39.8,40.1-39.6],'Går den alltid inn?':[17.95-17.97,18.05-17.93],'Skiver på rad':[19.5,20.5],'Hull H7 og aksel h6':[20.021,19.987,20.021-19.987]} };
-const FLERE = { 'Finn feilen 0.1':[4+6*3], 'Finn feilen 0.2':[-5+12], 'Finn feilen 0.3':[2/3+1/4], 'Volum 2.1':{ 204:[2500,.75,.4], 216:[4,2000,350,1.5] } };
+const FLERE = { 'Finn feilen 1.1':[10/5], 'Finn feilen 1.2':[300*.05], 'Finn feilen 0.1':[4+6*3], 'Finn feilen 0.2':[-5+12], 'Finn feilen 0.3':[2/3+1/4], 'Volum 2.1':{ 204:[2500,.75,.4], 216:[4,2000,350,1.5] } };
 const sfd = (a, b) => b ? sfd(b, a % b) : a, verdi = s => { const m = s.match(/^(?:(\d+) )?(\d+)\/(\d+)$/); return { v: +(m[1] || 0) + m[2] / m[3], kort: sfd(+m[2], +m[3]) === 1 }; };
 let n=0,brok=0,feil=0,valg=0,aapen=0;
 for (const KAP of KAPITLER) for (const d of KAP.deler) { console.log(`${d.nr} ${d.navn}: ${d.oppg[0].nr}-${d.oppg.at(-1).nr}`);
   for (const o of d.oppg) { const t=o.sp.filter(p=>typeof p.a==='number'||p.bf); valg+=o.sp.filter(p=>p.v).length; aapen+=o.sp.filter(p=>p.aapen).length;
     for (const p of o.sp) if (p.v && !p.v.includes(p.a)) { feil++; console.log('valg mangler', o.nr) }
-    const e = FLERE[`${o.tittel} ${d.nr}`], f = Array.isArray(e) ? e : e ? e[o.nr] || [] : F[KAP.nr][o.tittel] || [];
+    const e = FLERE[`${o.tittel} ${d.nr}`], f = Array.isArray(e) ? e : e ? e[o.nr] || [] : F[KAP.nr][o.tittel.replace(/\u00a0/g, ' ')] || [];
     if (f.length!==t.length) { feil++; console.log('antall', o.nr, o.tittel, f.length, t.length) }
     t.forEach((p,i)=>{ if (p.bf) { brok++; const b=verdi(p.a); if (!b.kort || Math.abs(b.v-f[i])>1e-9) { feil++; console.log('FEIL', o.nr, p.a, f[i]) } return }
       n++; const s=p.t??Math.max(Math.abs(p.a)*5e-4,1e-9); if (!(Math.abs(f[i]-p.a)<=s+1e-9)) { feil++; console.log('FEIL', o.nr, o.tittel, p.a, f[i]) } }) } }

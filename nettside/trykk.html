@@ -14,7 +14,7 @@ h2{font-size:25pt;color:var(--dyp);border-bottom:2.5pt solid var(--bla);padding-
 .niv{break-after:avoid;color:#fff;background:var(--bla);padding:1mm 3mm;font-size:12pt;margin-bottom:2.4mm}.niv.n2{background:var(--dyp)}.niv.n3{background:var(--or)}
 .opp td{height:8.6mm;border:.6pt solid var(--strek)}.fas{columns:3;column-gap:7mm;font-size:9.2pt;line-height:1.36}.fas div{break-inside:avoid;margin-bottom:1.9mm}.fas b{color:var(--or)}.fas h3{break-after:avoid;color:var(--dyp);margin:2mm 0 1.5mm}.tl{margin:6mm 0}
 .tett{font-size:9.6pt;line-height:1.36}.tett h2{font-size:22pt;margin-bottom:2.5mm}.tett .ingress{font-size:10.5pt;margin-bottom:2.5mm}.tett .to,.tett .tab,.tett .regel,.tett .husk,.tett .kan{margin-bottom:3mm}.tett .kol{font-size:9.4pt;line-height:1.32;margin-bottom:2.6mm}.tett .oppg{margin-bottom:2.6mm}
-</style></head><body><script src="felles.js"></script><script src="figurer.js"></script><script src="kap0.js"></script><script src="kap2.js"></script><script>
+</style></head><body><script src="felles.js"></script><script src="figurer.js"></script><script src="kap0.js"></script><script src="kap1.js"></script><script src="kap2.js"></script><script>
 // trykk.html?kap=0 viser kapittel 0
 const KAP = KAPITLER.find(k => k.nr === Number(new URLSearchParams(location.search).get('kap') ?? 0));
 const bok = 'abcdefgh', ut = [];
@@ -25,6 +25,7 @@ for (const d of KAP.deler) {
 }
 const O = KAP.oppdrag, SKJEMA = {
   maaling: `<p style="margin:6mm 0 3mm">Basismål: ________ mm &nbsp;&nbsp; Toleranse: ± ________ mm &nbsp;&nbsp; Nedre: ________ mm &nbsp;&nbsp; Øvre: ________ mm</p><table class="opp"><thead><tr><th>Del</th><th>Måling (mm)</th><th>Godkjent?</th><th>Del</th><th>Måling (mm)</th><th>Godkjent?</th></tr></thead><tbody>${[1, 2, 3, 4, 5].map(i => `<tr><td>${i}</td><td></td><td></td><td>${i + 5}</td><td></td><td></td></tr>`).join('')}</tbody></table><p style="margin:5mm 0">Største: ________ mm &nbsp;&nbsp; Minste: ________ mm &nbsp;&nbsp; Gjennomsnitt: ________ mm &nbsp;&nbsp; Godkjent: ________ %</p><svg class="tl" viewBox="0 0 640 50"><path class="maal" d="M10 25h620"/>${[...Array(21)].map((_, i) => `<path class="maal" d="M${20 + i * 30} ${i % 5 ? 18 : 10}v${i % 5 ? 14 : 30}"/>`).join('')}</svg>`,
+  blanding: `<table class="opp" style="margin:6mm 0"><thead><tr><th>Produkt</th><th>Forhold</th><th>Ferdig blanding (L)</th><th>Én del (L)</th><th>Stoff (L)</th><th>Vann eller annet (L)</th></tr></thead><tbody>${[1, 2, 3].map(() => '<tr><td style="width:26%"></td><td></td><td></td><td></td><td></td><td></td></tr>').join('')}</tbody></table>`,
   handel: `<table class="opp" style="margin:6mm 0"><thead><tr><th>Vare</th><th>Antall</th><th>Pris (kr)</th><th>Overslag (kr)</th><th>Nøyaktig (kr)</th></tr></thead><tbody>${[1, 2, 3, 4, 5].map(() => '<tr><td style="width:34%"></td><td></td><td></td><td></td><td></td></tr>').join('')}<tr><td><b>Sum</b></td><td></td><td></td><td></td><td></td></tr></tbody></table><p style="margin:0 0 6mm">Forskjell mellom overslaget og den nøyaktige summen: ________ kr</p>`
 };
 ut.push(`<div class="side"><h2>${O.navn}</h2><p class="ingress">${O.intro}</p><section class="slik"><h3>Slik gjør dere</h3><ol>${O.steg.map(s => `<li>${s}</li>`).join('')}</ol></section>${SKJEMA[O.type]}<section class="husk"><h3>Snakk sammen</h3>${O.snakk.map(s => `<p>${s}</p>`).join('')}</section></div>`);

@@ -5,8 +5,8 @@ const br = (o, u) => `<span class="br"><span>${o}</span><span>${u}</span></span>
 const JN = { v: ['Ja', 'Nei'] };
 const NIVAA = ['', 'Start', 'Videre', 'Utfordring'];
 const KAPITLER = [];
-// Hardt mellomrom mellom tall og enhet, så de aldri havner på hver sin linje
-const fast = x => typeof x === 'string' ? x.replace(/(\d) (?=(?:[mcdk]?m[²³]?|[kmµ]?g|tonn|[mcd]?L|kr|min|s|bar|timer|tommer|%|µm|°C)(?![a-zæøå]))/g, '$1\u00a0') : Array.isArray(x) ? x.map(fast) : x && typeof x === 'object' ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, k === 'id' ? v : fast(v)])) : x;
+// Hardt mellomrom mellom tall og enhet, i forhold som 1 : 4 og i tall som 10 000, så de aldri havner på hver sin linje
+const fast = x => typeof x === 'string' ? x.replace(/(\d) (?=(?:[mcdk]?m[²³]?|[kmµ]?g|tonn|[mcd]?L|kr|min|s|bar|timer|tommer|%|‰|µm|°C)(?![a-zæøå]))/g, '$1\u00a0').replace(/(\d) : (?=\d)/g, '$1\u00a0:\u00a0').replace(/(\d) (?=\d{3}(?!\d))/g, '$1\u00a0') : Array.isArray(x) ? x.map(fast) : x && typeof x === 'object' ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, k === 'id' ? v : fast(v)])) : x;
 // Oppgavene nummereres fra 1 i kapittel 0, fra 101 i kapittel 1, fra 201 i kapittel 2 og så videre.
 function kapittel(k) {
   k = fast(k); let n = k.nr * 100;
