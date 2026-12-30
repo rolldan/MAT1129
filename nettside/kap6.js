@@ -97,7 +97,7 @@ kapittel({
     fig: 'kreditt',
     eks: [
       { o: 'Du skylder 10 000 kr på et kort. Renta er 2 % i måneden. Hva skylder du etter et år hvis du ikke betaler noe?', l: ['10 000 · 1,02<sup>12</sup> ≈ <b>12 682 kr</b>', 'Det er 26,8 % på et år, ikke 24 %.'] },
-      { o: 'Du kjøper en telefon til 6000 kr på avbetaling: 12 · 590 kr. Hva koster avbetalingen?', l: ['12 · 590 = 7080 kr', '7080 − 6000 = <b>1080 kr</b>'] }],
+      { o: 'Du kjøper et sett med verktøy til 6000 kr på avbetaling: 12 · 590 kr. Hva koster avbetalingen?', l: ['12 · 590 = 7080 kr', '7080 − 6000 = <b>1080 kr</b>'] }],
     feil: ['Bare 299 kr i måneden er billig', 'Se på hele summen. 299 kr i 36 måneder er 10 764 kr.'],
     kan: ['forklare effektiv rente', 'regne ut hva et kjøp på avbetaling koster', 'regne ut gjeld som vokser', 'sammenligne to lån'],
     oppg: [
@@ -129,7 +129,7 @@ kapittel({
       [2, 'Med mva.', 'En del koster 200 dollar uten mva. Kursen er 10,50 kr. Du må betale 25 % mva.', [['Hva er prisen i kroner uten mva.?', 2100, 'kr', '200 · 10,50 = 2100'], ['Hva er prisen med mva.?', 2625, 'kr', '2100 · 1,25 = 2625']]],
       [2, 'Finn kursen', 'Regn ut kursen for 1 enhet.', [['Du betalte 690 kr for 60 euro.', 11.5, 'kr', '690 : 60 = 11,50'], ['Du betalte 1339 kr for 100 pund.', 13.39, 'kr', '1339 : 100 = 13,39']]],
       [3, 'Kursen endrer seg', 'Et verksted bestiller en maskin til 4000 euro. Kursen er 11,40 kr. Når regningen kommer, er kursen 11,97 kr.', [['Hvor mange kroner dyrere ble maskinen?', 2280, 'kr', '4000 · (11,97 − 11,40) = 4000 · 0,57 = 2280'], ['Hvor mange prosent har kursen økt?', 5, '%', '0,57 : 11,40 = 0,05']]],
-      [3, 'Handletur', 'Du veksler 3000 kr til svenske kroner. Kursen for 100 svenske kroner er 105, og banken tar 60 kr i gebyr.', [['Hvor mange svenske kroner får du hvis gebyret trekkes først?', 2800, 'svenske kroner', '(3000 − 60) : 1,05 = 2800'], ['Du bruker 2100 svenske kroner. Hvor mye er det i norske kroner?', 2205, 'kr', '2100 · 1,05 = 2205'], ['Hvor mange prosent av de 3000 kr var gebyret?', 2, '%', '60 : 3000 = 0,02']]]
+      [3, 'Deler fra Sverige', 'Du skal hente bildeler i Sverige og veksler 3000 kr til svenske kroner. Kursen for 100 svenske kroner er 105, og banken tar 60 kr i gebyr.', [['Hvor mange svenske kroner får du hvis gebyret trekkes først?', 2800, 'svenske kroner', '(3000 − 60) : 1,05 = 2800'], ['Delene koster 2100 svenske kroner. Hvor mye er det i norske kroner?', 2205, 'kr', '2100 · 1,05 = 2205'], ['Hvor mange prosent av de 3000 kr var gebyret?', 2, '%', '60 : 3000 = 0,02']]]
     ] },
   { id: '6-7', kort: 'Kalkyle og tilbud', nr: '6.7', navn: 'Kalkyle og tilbud', rb: 'side 47 og 48',
     hvorfor: 'Gir du for lav pris, taper du penger på jobben. Gir du for høy, får noen andre den.',
@@ -146,11 +146,11 @@ kapittel({
       [1, 'Selvkost', 'Finn selvkost.', [['Materialer 1200 kr og arbeid 1800 kr', 3000, 'kr', '1200 + 1800 = 3000'], ['Materialer 650 kr, 4 timer à 500 kr og frakt 150 kr', 2800, 'kr', '650 + 2000 + 150 = 2800']]],
       [1, 'Legg til mva.', 'Finn prisen med mva.', [['1000 kr uten mva.', 1250, 'kr', '1000 · 1,25 = 1250'], ['3600 kr uten mva.', 4500, 'kr', '3600 · 1,25 = 4500']]],
       [1, 'Ta bort mva.', 'Finn prisen uten mva.', [['2500 kr med mva.', 2000, 'kr', '2500 : 1,25 = 2000'], ['875 kr med mva.', 700, 'kr', '875 : 1,25 = 700']]],
-      [2, 'Fortjeneste', 'Selvkost for en benk er 4000 kr.', [['Du legger til 20 % fortjeneste. Hva er prisen uten mva.?', 4800, 'kr', '4000 · 1,20 = 4800'], ['Hva er prisen med mva.?', 6000, 'kr', '4800 · 1,25 = 6000'], ['Hvor mye av det kunden betaler, er mva.?', 1200, 'kr', '6000 − 4800 = 1200']]],
-      [2, 'Port på bestilling', 'Du bruker 18 m rør til 85 kr per meter, maling til 420 kr og 12 timer à 450 kr.', [['Hva koster rørene?', 1530, 'kr', '18 · 85 = 1530'], ['Finn selvkost.', 7350, 'kr', '1530 + 420 + 5400 = 7350'], ['Du legger til 10 % fortjeneste. Finn prisen med mva. Rund av til hele kroner.', 10106, 'kr', '7350 · 1,10 · 1,25 ≈ 10 106', { t: 0.6 }]]],
+      [2, 'Fortjeneste', 'Selvkost for en motorbukk er 4000 kr.', [['Du legger til 20 % fortjeneste. Hva er prisen uten mva.?', 4800, 'kr', '4000 · 1,20 = 4800'], ['Hva er prisen med mva.?', 6000, 'kr', '4800 · 1,25 = 6000'], ['Hvor mye av det kunden betaler, er mva.?', 1200, 'kr', '6000 − 4800 = 1200']]],
+      [2, 'Port til verkstedet', 'Du bruker 18 m rør til 85 kr per meter, maling til 420 kr og 12 timer à 450 kr.', [['Hva koster rørene?', 1530, 'kr', '18 · 85 = 1530'], ['Finn selvkost.', 7350, 'kr', '1530 + 420 + 5400 = 7350'], ['Du legger til 10 % fortjeneste. Finn prisen med mva. Rund av til hele kroner.', 10106, 'kr', '7350 · 1,10 · 1,25 ≈ 10 106', { t: 0.6 }]]],
       [2, 'Svinn i kalkylen', 'Du trenger 40 m stål. Regn med 8 % svinn. Stålet koster 60 kr per meter.', [['Hvor mange meter må du regne med?', 43.2, 'm', '40 · 1,08 = 43,2'], ['Hva koster stålet?', 2592, 'kr', '43,2 · 60 = 2592']]],
       [3, 'Fra pris til fortjeneste', 'Kunden betaler 15 000 kr med mva. Selvkost er 10 000 kr.', [['Hva er prisen uten mva.?', 12000, 'kr', '15 000 : 1,25 = 12 000'], ['Hvor stor er fortjenesten i prosent av selvkost?', 20, '%', '2000 : 10 000 = 0,20'], ['Kunden vil ha 10 % rabatt. Hvor stor blir fortjenesten i kroner da?', 800, 'kr', '12 000 · 0,90 − 10 000 = 800']]],
-      [3, 'Hvor mange må du lage?', 'Du vil selge grillstativer. Verktøyet koster 6000 kr. Hvert stativ koster 350 kr å lage og selges for 650 kr uten mva.', [['Hvor mye sitter du igjen med per stativ?', 300, 'kr', '650 − 350 = 300'], ['Hvor mange må du selge for å dekke verktøyet?', 20, 'stativer', '6000 : 300 = 20'], ['Hvor mye tjener du på 50 stativer?', 9000, 'kr', '50 · 300 − 6000 = 9000']]]
+      [3, 'Hvor mange må du lage?', 'Du vil selge dekkstativer. Verktøyet til å lage dem koster 6000 kr. Hvert stativ koster 350 kr å lage og selges for 650 kr uten mva.', [['Hvor mye sitter du igjen med per stativ?', 300, 'kr', '650 − 350 = 300'], ['Hvor mange må du selge for å dekke verktøyet?', 20, 'stativer', '6000 : 300 = 20'], ['Hvor mye tjener du på 50 stativer?', 9000, 'kr', '50 · 300 − 6000 = 9000']]]
     ] }
   ],
   tabeller: { budsjett: [{ navn: 'Budsjett og regnskap for en måned, i kroner', topp: ['Post', 'Budsjett', 'Regnskap', 'Avvik'], rader: [['Lønn etter skatt', '16 000', '16 000', '0'], ['Husleie', '6500', '6500', '0'], ['Mat', '3500', '4060', '560'], ['Transport', '2200', '2050', '−150'], ['Annet', '1800', '1900', '100']] }] },

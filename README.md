@@ -20,3 +20,7 @@ node verktoy/pdf.js        # alt, eller for eksempel: node verktoy/pdf.js 3 alle
 ```
 
 Skriften er Barlow, med lisensen i `nettside/fonter/OFL.txt`.
+
+## Eksamensoppgaver i kapittel 8
+
+Del 8.5 bruker oppgaver fra tidligere 1P-Y-eksamener som ligger på matematikk.net. Del 8.6 bruker MAT1129-eksamener fra Utdanningsdirektoratet, funnet på matematikkoppgaver.no. Kilden (eksamen, del og oppgavenummer) står over hver oppgave og ligger i `EKS` øverst i `nettside/kap8.js`. Bare oppgavetekstene er brukt. Bilder er ikke kopiert, figurene er tegnet på nytt, og løsningene er skrevet for denne boka.
