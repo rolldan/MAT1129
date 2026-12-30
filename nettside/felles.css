@@ -4,13 +4,13 @@
 @font-face{font-family:Barlow;font-weight:700;src:url(fonter/barlow-latin-700-normal.woff2)}
 @font-face{font-family:"Barlow Condensed";font-weight:600;src:url(fonter/barlow-condensed-latin-600-normal.woff2)}
 @font-face{font-family:"Barlow Condensed";font-weight:700;src:url(fonter/barlow-condensed-latin-700-normal.woff2)}
-:root{--bg:#fff;--ink:#16202a;--dus:#4b5a68;--bla:#0072b1;--dyp:#00507e;--lys:#e4f2fb;--lys2:#c5e2f4;--or:#c9540e;--orf:#e87722;--orlys:#fdeee2;--gra:#f1f2f3;--strek:#c9d0d6;--lilla:#5f3b99;--lilys:#f1ecf9;--ok:#1b7440;--nei:#b3261e;--staal:#aeb9c2;--staal2:#c9d2d9;--mork:#2a343d;--paa:#fff}
+:root{--bg:#fff;--ink:#16202a;--dus:#4b5a68;--bla:#0082be;--dyp:#0082be;--lys:#e6f3fa;--lys2:#c2e1f0;--or:#c9540e;--orf:#e87722;--orlys:#fdeee2;--gra:#f1f2f3;--strek:#c9d0d6;--lilla:#5f3b99;--lilys:#f1ecf9;--ok:#1b7440;--nei:#b3261e;--staal:#aeb9c2;--staal2:#c9d2d9;--mork:#2a343d;--paa:#fff}
 *{box-sizing:border-box;min-width:0}
 h1,h2,h3,h4{font-family:"Barlow Condensed","Arial Narrow",sans-serif;line-height:1.1;margin:0;text-wrap:balance}
 p{margin:0}ul,ol{margin:0;padding:0;list-style:none}figure{margin:0}svg{display:block;width:100%;height:auto}
 svg text{font-family:Barlow,Arial,sans-serif;fill:var(--ink)}
 .stor{font-size:26px;font-weight:700}.mid{font-size:20px;font-weight:600}.liten{font-size:18.5px}.aks{font-size:19px;font-weight:700;fill:var(--or)}.hvit{fill:#fff}
-.flate{fill:var(--lys2)}.flate2{fill:var(--lys)}.flate3{fill:var(--staal)}.aksf{fill:var(--or)}.feilf{fill:var(--orlys)}.aksf2{fill:var(--bla)}.rutenett .tynn{stroke:var(--strek);stroke-width:1}.celle{stroke:var(--strek);stroke-width:1.5;fill:none}svg .fet{font-weight:600}.hvitf{fill:var(--bg)}.dekkf{fill:var(--staal)}
+.flate{fill:var(--lys2)}.flate2{fill:var(--lys)}.flate3{fill:var(--staal)}.aksf{fill:var(--or)}.feilf{fill:var(--orlys)}.aksf2{fill:var(--bla)}.rutenett .tynn{stroke:var(--strek);stroke-width:1}.baand{stroke:var(--or);stroke-width:7;fill:none;stroke-linejoin:round}.tynn2{stroke:var(--dus);stroke-width:1.5;stroke-dasharray:3 3;fill:none}.celle{stroke:var(--strek);stroke-width:1.5;fill:none}svg .fet{font-weight:600}.hvitf{fill:var(--bg)}.dekkf{fill:var(--staal)}
 .kant{stroke:var(--bla);stroke-width:4;fill:none}.ramme{stroke:var(--ink);stroke-width:2;fill:none}.tynn{stroke:var(--bg);stroke-width:1.5;fill:none}.maal{stroke:var(--ink);stroke-width:2;fill:none}
 .pil,.pilr{stroke:var(--or);stroke-width:3;fill:none}.pilr{stroke:var(--bla)}.pilh{fill:var(--or)}
 .staal{fill:var(--staal)}.staal2{fill:var(--staal2)}.kryss{stroke:var(--mork);stroke-width:2}.skinne{fill:#dfe5ea;stroke:#2a343d}.strek{stroke:#2a343d;stroke-width:1.3}svg .skala{font-size:13px;fill:#2a343d}.kjeft{fill:#8d9aa5;stroke:#2a343d;stroke-linejoin:round}.hus{fill:#2a343d}.skjerm{fill:#d6e4d0}svg .tall{font-size:32px;font-weight:700;fill:#16202a}svg .tmm{font-size:14px;fill:#16202a}

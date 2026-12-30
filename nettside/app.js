@@ -136,6 +136,7 @@ function rute() {
   const d = KAP?.deler.find(x => x.id === h), punkter = KAP ? [[`kap-${KAP.nr}`, `Kapittel ${KAP.nr}`], ...KAP.deler.map(x => [x.id, `${x.nr} ${x.kort}`]), [`oppdrag-${KAP.nr}`, 'Oppdrag']] : KAPITLER.map(k => [`kap-${k.nr}`, `Kap. ${k.nr}`]);
   $('#meny').innerHTML = punkter.map(([i, t]) => `<a href="#${i}"${i === h ? ' aria-current="page"' : ''}>${t}</a>`).join('');
   d ? delside(d) : !KAP ? hjem() : h.startsWith('oppdrag') ? oppdrag() : kapside();
+  $('#meny [aria-current]')?.scrollIntoView({ block: 'nearest', inline: 'center' });
   scrollTo(0, 0);
 }
 const spm = el => { const s = el.closest('.sp'), o = KAP.deler.flatMap(d => d.oppg).find(o => o.nr === +s.dataset.o); return [s, o.sp[+s.dataset.i]]; };

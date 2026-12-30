@@ -1,6 +1,39 @@
 // Figurer og regelsider. Brukes både av nettsiden og av trykkutgaven.
 const tx = (x, y, t, k = '', a = 'middle') => `<text x="${x}" y="${y}" class="${k}" text-anchor="${a}">${t}</text>`;
 const FIG = {
+  prosjekt() {
+    return `<svg viewBox="0 0 640 210" role="img" aria-label="Fire faser: planlegg, regn, lag og kontroller. Etter kontrollen kan dere gå tilbake og forbedre.">${DEF}${['Planlegg', 'Regn', 'Lag', 'Kontroller'].map((t, i) => { const x = 10 + i * 160; return `<rect class="flate" x="${x}" y="40" width="130" height="70"/><rect class="ramme" x="${x}" y="40" width="130" height="70"/>${tx(x + 65, 83, t, 'mid')}${i < 3 ? `<path class="pil" d="M${x + 132} 75h24" marker-end="url(#p1)"/>` : ''}`; }).join('')}<path class="pil" d="M555 114v40H75v-36" marker-end="url(#p1)"/>${tx(315, 184, 'Forbedre', 'aks')}</svg>`;
+  },
+  litermaal() {
+    const s = (cx, y, r, h, ry) => `<path class="flate" d="M${cx - r} ${y}v${h}a${r} ${ry} 0 0 0 ${2 * r} 0v-${h}z"/><path class="ramme" d="M${cx - r} ${y}v${h}a${r} ${ry} 0 0 0 ${2 * r} 0v-${h}"/><ellipse class="flate2" cx="${cx}" cy="${y}" rx="${r}" ry="${ry}"/><ellipse class="ramme" cx="${cx}" cy="${y}" rx="${r}" ry="${ry}"/>`; let m = '';
+    for (let i = 1; i < 10; i++) m += `<path class="maal" d="M155 ${162 - i * 13}h${i % 5 ? 20 : 34}"/>`;
+    return `<svg viewBox="0 0 640 210" role="img" aria-label="Sylinder som rommer 1 liter, med målestreker. Ved siden av står en modell i målestokk 1 til 2.">${s(210, 32, 55, 130, 14)}${m}${tx(198, 102, '5 dL', 'liten', 'start')}<path class="pilr" d="M285 32v130"/>${tx(296, 102, 'h = ?', 'mid', 'start')}${tx(210, 200, 'd = 100 mm, 1 L', 'mid')}${s(460, 97, 27.5, 65, 7)}<path class="pilr" d="M500 97v65"/>${tx(511, 136, 'halve høyden', 'liten', 'start')}${tx(460, 200, 'modell 1 : 2', 'mid')}</svg>`;
+  },
+  pakke() {
+    const X = 60, Y = 70, w = 180, h = 72, d = 50;
+    return `<svg viewBox="0 0 640 210" role="img" aria-label="Eske på 20 ganger 15 ganger 8 centimeter med bånd på langs og på tvers. Ved siden av ligger papiret på 48 ganger 32 centimeter."><path class="flate2" d="M${X} ${Y}l${d} -${d}h${w}l-${d} ${d}z"/><path class="flate3" d="M${X + w} ${Y}l${d} -${d}v${h}l-${d} ${d}z"/><rect class="flate" x="${X}" y="${Y}" width="${w}" height="${h}"/><path class="baand" d="M${X + w / 2} ${Y + h}V${Y}l${d} -${d}M${X + d / 2} ${Y - d / 2}h${w}v${h}"/><path class="ramme" d="M${X} ${Y}h${w}v${h}h-${w}zM${X} ${Y}l${d} -${d}h${w}v${h}l-${d} ${d}M${X + w} ${Y}l${d} -${d}"/><path class="baand" d="M${X + w / 2 + d / 2} ${Y - d / 2}c-44 -40 -56 6 0 0c56 6 44 -40 0 0"/>${tx(X + w / 2, 168, '20 cm', 'mid')}${tx(X + w + 34, 138, '15 cm', 'mid', 'start')}${tx(X - 8, 112, '8 cm', 'mid', 'end')}<rect class="flate2" x="400" y="24" width="210" height="140"/><rect class="ramme" x="400" y="24" width="210" height="140"/><path class="pilr" stroke-dasharray="6 4" d="M400 50h210M400 138h210M465 24v140M500 24v140M566 24v140M601 24v140"/>${tx(505, 100, 'papir', 'mid')}${tx(505, 188, '48 cm · 32 cm', 'mid')}</svg>`;
+  },
+  utbrett() {
+    return `<svg viewBox="0 0 640 210" role="img" aria-label="Utbrettet kasse. Bunnen er 300 ganger 200 millimeter, og sidene er 80 millimeter høye. Fire kvadrater er klippet bort i hjørnene."><path class="flate" d="M212 10h150v40h40v100h-40v40h-150v-40h-40v-100h40z"/><rect class="flate2" x="212" y="50" width="150" height="100"/><path class="ramme" d="M212 10h150v40h40v100h-40v40h-150v-40h-40v-100h40z"/><path class="pilr" stroke-dasharray="6 4" d="M212 50h150v100h-150z"/><path class="tynn2" d="M172 10h40v40h-40zM362 10h40v40h-40zM172 150h40v40h-40zM362 150h40v40h-40z"/>${tx(287, 96, 'bunn', 'mid')}${tx(287, 122, '300 · 200', 'liten')}${tx(287, 36, '80', 'liten')}${tx(420, 36, 'klippes bort', 'liten', 'start')}${tx(420, 106, 'brettelinjer er stiplet', 'aks', 'start')}${tx(420, 178, 'mål i mm', 'liten', 'start')}</svg>`;
+  },
+  holder() {
+    return `<svg viewBox="0 0 640 210" role="img" aria-label="Mobilholder sett fra siden. Mobilen heller 70 grader fra bordet. Et spor er litt bredere enn platen."><path class="maal" d="M30 180h300"/><path class="flate" d="M110 180h140L161 34z"/><path class="ramme" d="M110 180h140L161 34z"/><path class="flate3" d="M94 178l-13 -5L142 6l13 5z"/><path class="ramme" d="M94 178l-13 -5L142 6l13 5z"/><path class="pil" d="M146 180a36 36 0 0 0 -24 -34"/>${tx(154, 168, '70°', 'mid', 'start')}${tx(180, 40, 'mobil', 'liten', 'start')}<path class="flate" d="M400 40h84v70h32v-70h84v130H400z"/><path class="ramme" d="M400 40h84v70h32v-70h84v130H400z"/><rect class="flate3" x="488" y="14" width="24" height="92"/><rect class="ramme" x="488" y="14" width="24" height="92"/>${tx(500, 142, 'spor 4,1 mm', 'mid')}${tx(524, 26, 'plate 4,0 mm', 'liten', 'start')}</svg>`;
+  },
+  stake() {
+    return `<svg viewBox="0 0 640 210" role="img" aria-label="Lysestake med høyde 60 millimeter. Foten er 50 millimeter bred. De øverste 40 millimeterne er koniske og ender på 46 millimeter. Hullet er 22 millimeter bredt og 25 millimeter dypt."><path class="flate3" d="M250 180v-52L255 24h110l5 104v52z"/><rect class="hvitf" x="283" y="24" width="54" height="65"/><path class="ramme" d="M250 180v-52L255 24h110l5 104v52zM283 24v65h54v-65"/><path class="maal" stroke-dasharray="10 5" d="M310 12v176"/><path class="maal" d="M250 128h120" stroke-dasharray="4 4"/><path class="pilr" d="M410 24v156M210 24v104"/>${tx(420, 108, '60 mm', 'mid', 'start')}${tx(200, 82, '40 mm', 'mid', 'end')}${tx(310, 204, 'Ø 50', 'mid')}${tx(376, 20, 'Ø 46', 'mid', 'start')}<path class="pil" d="M330 60h170"/>${tx(506, 66, 'hull Ø 22', 'aks', 'start')}</svg>`;
+  },
+  presse() {
+    return `<svg viewBox="0 0 640 210" role="img" aria-label="Pneumatisk presse. Luft med 6 bar trykker på et stempel med diameter 40 millimeter og gir en kraft nedover.">${DEF}<path class="ramme" d="M150 200h260M170 200V20h60M390 200V20h-60"/><rect class="flate" x="230" y="14" width="100" height="58"/><rect class="flate2" x="230" y="84" width="100" height="36"/><rect class="flate3" x="230" y="72" width="100" height="12"/><rect class="flate3" x="272" y="84" width="16" height="70"/><rect class="flate3" x="250" y="154" width="60" height="12"/><path class="ramme" d="M230 14h100v106H230zM230 72h100v12H230zM272 84v70h16v-70M250 154h60v12h-60z"/><rect class="aksf2" x="240" y="184" width="80" height="16"/><path class="pil" d="M445 40H338" marker-end="url(#p1)"/><path class="pil" d="M350 130v48" marker-end="url(#p1)"/>${tx(280, 50, '6 bar', 'mid')}${tx(455, 46, 'trykkluft', 'aks', 'start')}${tx(400, 96, 'stempel Ø 40', 'mid', 'start')}${tx(400, 160, 'kraft F = p · A', 'mid', 'start')}</svg>`;
+  },
+  gir3() { return FIG.gir(12, 36, ['Tre ganger så mange', 'tenner: en tredel', 'av turtallet']); },
+  baat() {
+    return `<svg viewBox="0 0 640 210" role="img" aria-label="Tank på 80 ganger 50 ganger 30 centimeter, og en rute på 75 nautiske mil til Løkken."><path class="flate2" d="M50 74l44 -44h150l-44 44z"/><path class="flate3" d="M200 74l44 -44v66l-44 44z"/><rect class="flate" x="50" y="74" width="150" height="66"/><path class="ramme" d="M50 74h150v66H50zM50 74l44 -44h150v66l-44 44M200 74l44 -44"/><rect class="aksf2" x="86" y="34" width="26" height="18"/>${tx(125, 166, '80 cm', 'mid')}${tx(230, 134, '50 cm', 'mid', 'start')}${tx(44, 113, '30', 'mid', 'end')}${tx(125, 194, 'tank, modell 1 : 5', 'liten')}<path class="flate" d="M330 0h310v210H330z"/><path class="pil" stroke-dasharray="9 7" d="M380 32C400 100 500 90 580 172"/><circle class="aksf2" cx="380" cy="32" r="8"/><circle class="aksf" cx="580" cy="172" r="8"/>${tx(396, 34, 'start', 'mid', 'start')}${tx(564, 194, 'Løkken', 'mid', 'end')}${tx(500, 80, '75 nautiske mil', 'mid', 'start').replace('x="500"', 'x="488"')}<path class="aksf2" d="M424 104h62l-12 18h-40z"/><path class="ramme" d="M448 104V78l20 22h-20"/></svg>`;
+  },
+  salg() {
+    const X = v => 90 + v * 12, Y = v => 172 - v / 2400 * 146; let s = '';
+    for (let i = 0; i <= 40; i += 10) s += `<path class="tynn" d="M${X(i)} 26v146"/>` + tx(X(i), 194, i, 'liten'); for (const v of [800, 1600, 2400]) s += `<path class="tynn" d="M90 ${Y(v)}h480"/>` + tx(80, Y(v) + 6, v, 'liten', 'end');
+    return `<svg class="rutenett" viewBox="0 0 640 210" role="img" aria-label="Inntekt og kostnad i kroner for antall solgte. Linjene møtes ved omtrent 17 solgte.">${s}<path class="ramme" d="M90 18v154h490"/><path class="pil" d="M${X(0)} ${Y(800)}L${X(40)} ${Y(1280)}"/><path class="kant" d="M${X(0)} ${Y(0)}L${X(40)} ${Y(2400)}"/><circle class="aksf" cx="${X(800 / 48)}" cy="${Y(1000)}" r="7"/>${tx(X(17) - 6, Y(1000) - 16, 'i null ved 17', 'mid', 'end')}${tx(X(34), Y(2400) + 8, 'inntekt', 'mid', 'end')}${tx(X(40) - 4, Y(1280) + 26, 'kostnad', 'aks', 'end')}${tx(98, 16, 'kr', 'liten', 'start')}${tx(632, 194, 'solgte', 'liten', 'end')}</svg>`;
+  },
   // Regneark. Første rad er overskrifter. Kolonnene heter A, B, C ...
   ark(rader = [['Vare', 'Antall', 'Pris (kr)', 'Sum (kr)'], ['Bolt', '40', '12', '=B2*C2'], ['Mutter', '60', '6', '=B3*C3'], ['Skive', '50', '5', '=B4*C4'], ['Sum', '', '', '=SUMMER(D2:D4)']], merk = '') {
     // Siste kolonne er bredere, for der står formlene
@@ -110,9 +143,10 @@ const FIG = {
   jekk() {
     return `<svg viewBox="0 0 640 210" role="img" aria-label="Hydraulisk jekk. En liten kraft på det lille stempelet gir samme trykk under det store stempelet og en stor kraft opp.">${DEF}<path class="flate" d="M150 84h50v66h180v-66h150v110H150z"/><path class="ramme" d="M150 50v144h380V50M200 50v100h180V50"/><rect class="flate3" x="150" y="70" width="50" height="14"/><rect class="ramme" x="150" y="70" width="50" height="14"/><rect class="flate3" x="380" y="70" width="150" height="14"/><rect class="ramme" x="380" y="70" width="150" height="14"/><path class="pil" d="M175 16v44" marker-end="url(#p1)"/><path class="pil" d="M455 62V14" marker-end="url(#p1)"/>${tx(188, 34, '300 N', 'mid', 'start')}${tx(470, 38, '6000 N', 'mid', 'start')}${tx(175, 122, '5 cm²', 'liten')}${tx(455, 122, '100 cm²', 'liten')}${tx(290, 178, 'samme trykk overalt', 'liten')}</svg>`;
   },
-  gir() {
+  gir(z1 = 12, z2 = 24, tekst = ['Dobbelt så mange tenner', 'gir halvt turtall']) {
     const h = (cx, cy, r, z, k, o = 0) => { let d = ''; for (let i = 0; i < z; i++) { const a = (i + o) / z * 2 * Math.PI, s = 2 * Math.PI / z, q = (R, v) => `${(cx + R * Math.cos(a + v * s)).toFixed(1)} ${(cy + R * Math.sin(a + v * s)).toFixed(1)}`; d += `${i ? 'L' : 'M'}${q(r - 7, -.3)}L${q(r + 6, -.16)}L${q(r + 6, .16)}L${q(r - 7, .3)}`; } return `<path class="${k}" d="${d}z"/><path class="ramme" d="${d}z"/><circle class="aksf" cx="${cx}" cy="${cy}" r="6"/>`; };
-    return `<svg viewBox="0 0 640 210" role="img" aria-label="Et lite tannhjul med 12 tenner driver et stort tannhjul med 24 tenner. Det store går halvparten så fort.">${h(180, 105, 45, 12, 'flate2')}${h(315, 105, 90, 24, 'flate', .5)}${tx(180, 40, 'z₁ = 12', 'mid')}${tx(180, 134, 'n₁', 'mid')}${tx(315, 78, 'z₂ = 24', 'mid')}${tx(315, 140, 'n₂', 'mid')}${tx(432, 82, 'n₁ · z₁ = n₂ · z₂', 'mid', 'start')}${tx(432, 116, 'Dobbelt så mange tenner', 'liten', 'start')}${tx(432, 138, 'gir halvt turtall', 'liten', 'start')}</svg>`;
+    const r = 90 * z1 / z2, x = 225 - r;
+    return `<svg viewBox="0 0 640 210" role="img" aria-label="Et lite tannhjul med ${z1} tenner driver et stort tannhjul med ${z2} tenner. ${tekst.join(' ')}.">${h(x, 105, r, z1, 'flate2')}${h(315, 105, 90, z2, 'flate', .5)}${tx(x, 40, 'z₁ = ' + z1, 'mid')}${tx(x, 105 + r + 34, 'n₁', 'mid')}${tx(315, 78, 'z₂ = ' + z2, 'mid')}${tx(315, 140, 'n₂', 'mid')}${tx(432, 82, 'n₁ · z₁ = n₂ · z₂', 'mid', 'start')}${tekst.map((t, i) => tx(432, 116 + i * 22, t, 'liten', 'start')).join('')}</svg>`;
   },
   brakett() {
     return `<svg viewBox="0 0 640 210" role="img" aria-label="Plate på 120 millimeter ganger 80 millimeter med et rundt hull på 40 millimeter."><rect class="flate" x="200" y="20" width="210" height="140"/><circle class="hvitf" cx="305" cy="90" r="35"/><path class="ramme" d="M200 20h210v140h-210z"/><circle class="ramme" cx="305" cy="90" r="35"/><path class="tynn" d="M255 90h100M305 40v100"/><path class="pilr" d="M200 180h210M430 20v140M282 117L328 63"/><path class="maal" d="M200 172v16M410 172v16M422 20h16M422 160h16"/>${tx(305, 204, '120 mm', 'mid')}${tx(450, 97, '80 mm', 'mid', 'start')}${tx(334, 56, 'Ø 40', 'aks', 'start')}</svg>`;
@@ -205,11 +239,20 @@ const FIG = {
 };
 const DEF = '<defs><marker id="p1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="pilh" d="M0 0L10 5L0 10z"/></marker></defs>';
 const tabell = t => `<table><caption>${t.navn}</caption><thead><tr>${t.topp.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>${t.rader.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
-const regelside = d => `
+const prosjektside = d => {
+  const p = d.prosjekt;
+  return `<p class="ingress">${d.hvorfor}</p>
+  <div class="to"><section class="slik"><h3>Krav til produktet</h3><ol>${p.krav.map(s => `<li>${s}</li>`).join('')}</ol></section><figure>${FIG[d.fig]()}</figure></div>
+  <div class="to eks"><section class="regel en"><h3>Matematikk</h3><ul>${p.matte.map(s => `<li>${s}</li>`).join('')}</ul></section><section class="eksempel"><h3>Programfag</h3>${p.fag.map(([f, t]) => `<p><b>${f}:</b> ${t}</p>`).join('')}</section></div>
+  <section class="slik arb"><h3>Slik gjør dere</h3><ol>${p.steg.map(s => `<li>${s}</li>`).join('')}</ol></section>
+  <p class="utstyr"><b>Dere trenger:</b> ${p.utstyr} <b>Tid:</b> ${p.tid}.</p>
+  <section class="husk"><h3>Sikkerhet</h3><p>${p.hms}</p></section>`;
+};
+const regelside = d => d.prosjekt ? prosjektside(d) : d.idebank ? `<p class="ingress">${d.hvorfor}</p><div class="tab">${d.tabeller.map(tabell).join('')}</div>` : `
   <p class="ingress">${d.hvorfor}</p>
   <div class="to"><section class="slik"><h3>Slik gjør du</h3><ol>${d.slik.map(s => `<li>${s}</li>`).join('')}</ol></section><figure>${FIG[d.fig]()}</figure></div>
   <section class="regel"><h3>${d.regelnavn}</h3><ul>${d.regel.map(s => `<li>${s}</li>`).join('')}</ul></section>
   ${d.tab ? `<div class="tab">${d.tabeller.map(tabell).join('')}</div>` : ''}
   <div class="to eks">${d.eks.map((e, i) => `<section class="eksempel"><h3>Eksempel ${i + 1}</h3><p>${e.o}</p><h4>Løsning</h4>${e.l.map(l => `<p>${l}</p>`).join('')}</section>`).join('')}</div>
   <section class="husk"><h3>Husk</h3><p><s>${d.feil[0]}</s> Dette er feil. ${d.feil[1]}</p></section>`;
-const kanjeg = (d, li) => `<section class="kan"><h3>Dette skal du kunne</h3><ul>${d.kan.map(li).join('')}</ul></section>`;
+const kanjeg = (d, li) => `<section class="kan"><h3>${d.prosjekt || d.idebank ? 'Dette skal dere vise' : 'Dette skal du kunne'}</h3><ul>${d.kan.map(li).join('')}</ul></section>`;
